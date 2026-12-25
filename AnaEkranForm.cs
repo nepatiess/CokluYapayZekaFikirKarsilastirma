@@ -11,6 +11,16 @@ namespace CokluYapayZekaFikirKarsilastirma
     {
         private ApiSettings settings = new ApiSettings();
 
+        // Son sorgunun verileri
+        private string lastQuestion = "";
+
+        private List<AIResponse> lastResponses =
+            new List<AIResponse>();
+
+        private IAIService? lastJudgeService;
+
+        private bool isQueryRunning = false;
+
         public AnaEkranForm()
         {
             InitializeComponent();
@@ -18,17 +28,24 @@ namespace CokluYapayZekaFikirKarsilastirma
             Load += AnaEkranForm_Load;
 
             button1.Click += Button1_Click;
+            button2.Click += Button2_Click;
             button3.Click += Button3_Click;
+
+            textBox1.TextChanged += (_, _) =>
+                UpdateCompareButton();
 
             menuStrip1.Items[1].Click += ApiAyarlari_Click;
 
-            // Bağlantılarını daha sonra yapacağız.
+            // Başlangıçta karşılaştırma pasif.
             button2.Enabled = false;
+
+            // Daha sonra bağlanacak ekranlar
             menuStrip1.Items[2].Enabled = false;
             menuStrip1.Items[3].Enabled = false;
         }
 
-        private void AnaEkranForm_Load(object? sender, EventArgs e)
+        private void AnaEkranForm_Load(
+            object? sender, EventArgs e)
         {
             LoadApiSettings();
         }
@@ -42,40 +59,52 @@ namespace CokluYapayZekaFikirKarsilastirma
             catch (Exception)
             {
                 settings = new ApiSettings();
-                MessageBox.Show("API ayarları yüklenemedi.");
+
+                MessageBox.Show(
+                    "API ayarları yüklenemedi.");
             }
 
             SetModelControls(true);
 
             bool geminiHazir =
-                !string.IsNullOrWhiteSpace(settings.GeminiApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.GeminiApiKey);
 
             bool gptHazir =
-                !string.IsNullOrWhiteSpace(settings.OpenAIApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.OpenAIApiKey);
 
             bool groqHazir =
-                !string.IsNullOrWhiteSpace(settings.GroqApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.GroqApiKey);
 
             bool routerHazir =
-                !string.IsNullOrWhiteSpace(settings.OpenRouterApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.OpenRouterApiKey);
 
             checkBox1.Checked = geminiHazir;
 
-            // Doğrudan ücretli GPT otomatik seçilmesin.
             checkBox2.Checked =
                 !gptHazir && (groqHazir || routerHazir);
 
-            // Ücretli Claude otomatik seçilmesin.
             checkBox3.Checked = false;
 
             checkBox4.Checked = routerHazir;
-            checkBox5.Checked = routerHazir || groqHazir;
 
-            checkBox2.Text = gptHazir ? "GPT (OpenAI)" : "GPT-OSS";
+            checkBox5.Checked =
+                routerHazir || groqHazir;
+
+            checkBox2.Text =
+                gptHazir ? "GPT (OpenAI)" : "GPT-OSS";
+
             groupBox2.Text = checkBox2.Text;
 
             checkBox3.Text = "Claude";
             groupBox3.Text = "Claude";
+
+            ClearResponses();
+
+            progressBar1.Value = 0;
 
             label3.Text = "Durum: Hazır";
         }
@@ -89,37 +118,68 @@ namespace CokluYapayZekaFikirKarsilastirma
             checkBox5.Enabled = enabled;
         }
 
-        private async void Button1_Click(object? sender, EventArgs e)
+        // Karşılaştırma butonunun durumunu güncelle.
+        private void UpdateCompareButton()
+        {
+            button2.Enabled =
+                !isQueryRunning &&
+                lastResponses.Count >= 2 &&
+                lastJudgeService != null &&
+                textBox1.Text.Trim() == lastQuestion;
+        }
+
+        // Analiz yapan modelin önceliğini belirle.
+        private int JudgePriority(IAIService service)
+        {
+            if (service is GeminiService)
+                return 0;
+
+            if (service is OpenRouterModelService)
+                return 1;
+
+            if (service is GroqModelService)
+                return 2;
+
+            return 3;
+        }
+
+        private async void Button1_Click(
+            object? sender, EventArgs e)
         {
             string question = textBox1.Text.Trim();
 
-            // Soru kontrolü
             if (string.IsNullOrWhiteSpace(question))
             {
-                MessageBox.Show("Lütfen bir soru giriniz.");
+                MessageBox.Show(
+                    "Lütfen bir soru giriniz.");
+
                 return;
             }
 
             var models =
                 new List<(IAIService Service, RichTextBox Box)>();
 
-            // API anahtarlarının kontrolü
             bool geminiHazir =
-                !string.IsNullOrWhiteSpace(settings.GeminiApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.GeminiApiKey);
 
             bool gptHazir =
-                !string.IsNullOrWhiteSpace(settings.OpenAIApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.OpenAIApiKey);
 
             bool claudeHazir =
-                !string.IsNullOrWhiteSpace(settings.ClaudeApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.ClaudeApiKey);
 
             bool groqHazir =
-                !string.IsNullOrWhiteSpace(settings.GroqApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.GroqApiKey);
 
             bool routerHazir =
-                !string.IsNullOrWhiteSpace(settings.OpenRouterApiKey);
+                !string.IsNullOrWhiteSpace(
+                    settings.OpenRouterApiKey);
 
-            // Eksik API anahtarlarının belirlenmesi
+            // Eksik API anahtarlarını kontrol et.
             List<string> eksikler = new List<string>();
 
             if (checkBox1.Checked && !geminiHazir)
@@ -135,7 +195,8 @@ namespace CokluYapayZekaFikirKarsilastirma
             if (checkBox4.Checked && !routerHazir)
                 eksikler.Add("Llama");
 
-            if (checkBox5.Checked && !routerHazir && !groqHazir)
+            if (checkBox5.Checked &&
+                !routerHazir && !groqHazir)
                 eksikler.Add("Qwen");
 
             if (eksikler.Count > 0)
@@ -147,13 +208,13 @@ namespace CokluYapayZekaFikirKarsilastirma
                 return;
             }
 
-            // Ücretli API kullanımı için onay
+            // Ücretli model kullanımı için onay
             if ((checkBox2.Checked && gptHazir) ||
                  checkBox3.Checked)
             {
                 var onay = MessageBox.Show(
-                    "Seçilen OpenAI veya Claude modelleri ücretli olabilir. " +
-                    "Devam etmek istiyor musunuz?",
+                    "Seçilen OpenAI veya Claude modelleri " +
+                    "ücretli olabilir. Devam etmek istiyor musunuz?",
                     "API Kullanım Uyarısı",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning);
@@ -162,26 +223,25 @@ namespace CokluYapayZekaFikirKarsilastirma
                     return;
             }
 
-            // 1. Gemini
+            // Gemini
             if (checkBox1.Checked)
             {
                 models.Add((
-                    new GeminiService(settings.GeminiApiKey),
+                    new GeminiService(
+                        settings.GeminiApiKey),
                     richTextBox1));
             }
 
-            // 2. GPT veya GPT-OSS
+            // GPT veya GPT-OSS
             if (checkBox2.Checked)
             {
-                // OpenAI anahtarı varsa doğrudan GPT kullan.
                 if (gptHazir)
                 {
                     models.Add((
-                        new OpenAIService(settings.OpenAIApiKey),
+                        new OpenAIService(
+                            settings.OpenAIApiKey),
                         richTextBox2));
                 }
-
-                // OpenRouter üzerinden ücretsiz GPT-OSS
                 else if (routerHazir)
                 {
                     models.Add((
@@ -191,8 +251,6 @@ namespace CokluYapayZekaFikirKarsilastirma
                             "GPT-OSS"),
                         richTextBox2));
                 }
-
-                // Groq üzerinden GPT-OSS
                 else if (groqHazir)
                 {
                     models.Add((
@@ -204,15 +262,16 @@ namespace CokluYapayZekaFikirKarsilastirma
                 }
             }
 
-            // 3. Claude
+            // Claude
             if (checkBox3.Checked)
             {
                 models.Add((
-                    new ClaudeService(settings.ClaudeApiKey),
+                    new ClaudeService(
+                        settings.ClaudeApiKey),
                     richTextBox3));
             }
 
-            // 4. Llama
+            // Llama
             if (checkBox4.Checked)
             {
                 models.Add((
@@ -223,10 +282,9 @@ namespace CokluYapayZekaFikirKarsilastirma
                     richTextBox4));
             }
 
-            // 5. Qwen
+            // Qwen
             if (checkBox5.Checked)
             {
-                // OpenRouter üzerinden Qwen
                 if (routerHazir)
                 {
                     models.Add((
@@ -236,8 +294,6 @@ namespace CokluYapayZekaFikirKarsilastirma
                             "Qwen"),
                         richTextBox5));
                 }
-
-                // Groq üzerinden Qwen
                 else if (groqHazir)
                 {
                     models.Add((
@@ -249,15 +305,18 @@ namespace CokluYapayZekaFikirKarsilastirma
                 }
             }
 
-            // En az bir model seçilmesi gerekiyor.
             if (models.Count == 0)
             {
-                MessageBox.Show("En az bir model seçiniz.");
+                MessageBox.Show(
+                    "En az bir model seçiniz.");
+
                 return;
             }
 
-            // Sorgu sırasında kontrolleri kapat.
+            isQueryRunning = true;
+
             button1.Enabled = false;
+            button2.Enabled = false;
             button3.Enabled = false;
             menuStrip1.Enabled = false;
 
@@ -265,19 +324,20 @@ namespace CokluYapayZekaFikirKarsilastirma
 
             textBox1.ReadOnly = true;
 
-            // Önceki cevapları temizle.
             ClearResponses();
+
+            lastQuestion = question;
 
             progressBar1.Value = 0;
 
-            label3.Text = "Durum: Modeller cevap veriyor...";
+            label3.Text =
+                "Durum: Modeller cevap veriyor...";
 
             int completed = 0;
             int successful = 0;
 
             List<Task> tasks = new List<Task>();
 
-            // Her modelden asenkron cevap alınması
             async Task SendAsync(
                 IAIService service,
                 RichTextBox box)
@@ -290,58 +350,82 @@ namespace CokluYapayZekaFikirKarsilastirma
                 if (IsDisposed)
                     return;
 
-                if (response.IsSuccess)
+                if (response.IsSuccess &&
+                    !string.IsNullOrWhiteSpace(
+                        response.ResponseText))
                 {
                     box.Text = response.ResponseText;
 
                     box.AppendText(
-                        $"\n\nYanıt süresi: {response.ResponseTime:F2} saniye");
+                        $"\n\nYanıt süresi: " +
+                        $"{response.ResponseTime:F2} saniye");
+
+                    // Başarılı cevabı karşılaştırma için sakla.
+                    lastResponses.Add(response);
 
                     successful++;
+
+                    // Analiz için uygun modeli belirle.
+                    if (lastJudgeService == null ||
+                        JudgePriority(service) <
+                        JudgePriority(lastJudgeService))
+                    {
+                        lastJudgeService = service;
+                    }
                 }
                 else
                 {
-                    box.Text = "Hata: " + response.ErrorMessage;
+                    box.Text =
+                        "Hata: " + response.ErrorMessage;
                 }
 
                 completed++;
 
-                // İlerleme çubuğunun güncellenmesi
                 progressBar1.Value =
                     completed * 100 / models.Count;
 
                 label3.Text =
-                    $"Durum: {completed}/{models.Count} model tamamlandı.";
+                    $"Durum: {completed}/{models.Count} " +
+                    "model tamamlandı.";
             }
 
             try
             {
-                // Bütün modellere eş zamanlı soru gönder.
                 foreach (var model in models)
                 {
                     tasks.Add(
-                        SendAsync(model.Service, model.Box));
+                        SendAsync(
+                            model.Service,
+                            model.Box));
                 }
 
-                // Bütün modellerin tamamlanmasını bekle.
                 await Task.WhenAll(tasks);
 
                 if (!IsDisposed)
                 {
                     label3.Text =
-                        $"Durum: {successful}/{models.Count} model başarıyla cevapladı.";
+                        $"Durum: {successful}/{models.Count} " +
+                        "model başarıyla cevapladı.";
+
+                    if (successful >= 2)
+                    {
+                        label3.Text +=
+                            " Karşılaştırma yapılabilir.";
+                    }
                 }
             }
             catch (Exception)
             {
                 if (!IsDisposed)
                 {
-                    label3.Text = "Durum: Bir hata oluştu.";
+                    label3.Text =
+                        "Durum: Bir hata oluştu.";
                 }
             }
             finally
             {
-                // Sorgu tamamlandığında kontrolleri tekrar aç.
+                isQueryRunning = false;
+
                 if (!IsDisposed)
                 {
                     button1.Enabled = true;
@@ -351,8 +435,50 @@ namespace CokluYapayZekaFikirKarsilastirma
                     textBox1.ReadOnly = false;
 
                     SetModelControls(true);
+
+                    UpdateCompareButton();
                 }
             }
+        }
+
+        // Cevapları Karşılaştır butonu
+        private void Button2_Click(
+            object? sender, EventArgs e)
+        {
+            if (lastResponses.Count < 2 ||
+                lastJudgeService == null ||
+                textBox1.Text.Trim() != lastQuestion)
+            {
+                MessageBox.Show(
+                    "Karşılaştırma için en az iki başarılı " +
+                    "model cevabı gereklidir.");
+
+                return;
+            }
+
+            var onay = MessageBox.Show(
+                "Model cevapları analiz için seçilen " +
+                "yapay zekâ servisine gönderilecektir.\n\n" +
+                "Analiz ve yenileme işlemleri ek API " +
+                "kullanımı oluşturabilir.\n\n" +
+                "Devam etmek istiyor musunuz?",
+                "Karşılaştırma",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Information);
+
+            if (onay != DialogResult.Yes)
+                return;
+
+            ComparisonService comparisonService =
+                new ComparisonService(lastJudgeService);
+
+            using KarsilastirmaForm form =
+                new KarsilastirmaForm(
+                    lastQuestion,
+                    lastResponses,
+                    comparisonService);
+
+            form.ShowDialog(this);
         }
 
         private void ClearResponses()
@@ -362,21 +488,32 @@ namespace CokluYapayZekaFikirKarsilastirma
             richTextBox3.Clear();
             richTextBox4.Clear();
             richTextBox5.Clear();
+
+            // Karşılaştırma verilerini de temizle.
+            lastResponses.Clear();
+            lastQuestion = "";
+            lastJudgeService = null;
+
+            button2.Enabled = false;
         }
 
-        private void Button3_Click(object? sender, EventArgs e)
+        private void Button3_Click(
+            object? sender, EventArgs e)
         {
             textBox1.Clear();
 
             ClearResponses();
 
             progressBar1.Value = 0;
+
             label3.Text = "Durum: Hazır";
         }
 
-        private void ApiAyarlari_Click(object? sender, EventArgs e)
+        private void ApiAyarlari_Click(
+            object? sender, EventArgs e)
         {
-            using ApiAyarlariForm form = new ApiAyarlariForm();
+            using ApiAyarlariForm form =
+                new ApiAyarlariForm();
 
             if (form.ShowDialog(this) == DialogResult.OK)
             {

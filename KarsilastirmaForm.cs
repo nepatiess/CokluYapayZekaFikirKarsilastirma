@@ -58,9 +58,24 @@ namespace CokluYapayZekaFikirKarsilastirma
             {
                 _result = await _service.AnalyzeAsync(_question, _responses);
                 rtbAgreement.Text = string.Join(Environment.NewLine + "• ", _result.AgreementPoints.Prepend(""));
-                rtbDisagreement.Text = string.Join(Environment.NewLine + "• ", _result.DisagreementPoints.Prepend(""));
-                rtbSummary.Text = _result.OverallSummary + Environment.NewLine + "Not: Uzlaşı doğruluk kanıtı değildir.";
+                rtbDisagreement.Text =
+                    _result.DisagreementPoints.Count == 0
+                    ? "Analiz sonucunda çelişki noktası belirtilmedi."
+                    : "• " + string.Join(
+                        Environment.NewLine + "• ",
+                        _result.DisagreementPoints); rtbSummary.Text = _result.OverallSummary + Environment.NewLine + "Not: Uzlaşı doğruluk kanıtı değildir.";
                 dgvStances.DataSource = _result.ModelStances;
+                foreach (DataGridViewColumn column in dgvStances.Columns)
+                {
+                    column.HeaderText = column.DataPropertyName switch
+                    {
+                        "Topic" => "Konu",
+                        "StanceType" => "Görüş Türü",
+                        "Models" => "Modeller",
+                        "Summary" => "Açıklama",
+                        _ => column.HeaderText
+                    };
+                }
                 btnExport.Enabled = true;
 
                 if (_saveHistory != null)
@@ -79,19 +94,78 @@ namespace CokluYapayZekaFikirKarsilastirma
 
         private void Export()
         {
-            if (_result == null) return;
-            saveFileDialogExport.Filter = "Metin (*.txt)|*.txt";
-            if (saveFileDialogExport.ShowDialog(this) != DialogResult.OK) return;
+            if (_result == null)
+                return;
+
+            saveFileDialogExport.Filter =
+                "Metin Dosyası (*.txt)|*.txt";
+
+            saveFileDialogExport.FileName =
+                "Karsilastirma_Raporu.txt";
+
+            if (saveFileDialogExport.ShowDialog(this)
+                != DialogResult.OK)
+                return;
 
             var sb = new StringBuilder();
-            sb.AppendLine("Soru: " + _result.Question);
-            sb.AppendLine("Uzlaşı:\n" + rtbAgreement.Text);
-            sb.AppendLine("Ayrışma:\n" + rtbDisagreement.Text);
-            sb.AppendLine("Özet:\n" + _result.OverallSummary);
-            File.WriteAllText(saveFileDialogExport.FileName, sb.ToString(), Encoding.UTF8);
+
+            sb.AppendLine("YAPAY ZEKÂ KARŞILAŞTIRMA RAPORU");
+            sb.AppendLine("--------------------------------");
+            sb.AppendLine("Tarih: " + DateTime.Now);
+            sb.AppendLine();
+
+            sb.AppendLine("SORU");
+            sb.AppendLine(_result.Question);
+            sb.AppendLine();
+
+            sb.AppendLine("UZLAŞILAR");
+            sb.AppendLine(rtbAgreement.Text);
+            sb.AppendLine();
+
+            sb.AppendLine("ÇELİŞKİLER");
+            sb.AppendLine(rtbDisagreement.Text);
+            sb.AppendLine();
+
+            sb.AppendLine("GENEL ÖZET");
+            sb.AppendLine(_result.OverallSummary);
+            sb.AppendLine();
+
+            sb.AppendLine("MODEL GÖRÜŞLERİ");
+            sb.AppendLine("--------------------------------");
+
+            foreach (var item in _result.ModelStances)
+            {
+                sb.AppendLine("Konu: " + item.Topic);
+                sb.AppendLine("Görüş Türü: " + item.StanceType);
+                sb.AppendLine("Modeller: " + item.Models);
+                sb.AppendLine("Açıklama: " + item.Summary);
+                sb.AppendLine();
+            }
+
+            sb.AppendLine("Not: Uzlaşı doğruluk kanıtı değildir.");
+
+            try
+            {
+                File.WriteAllText(
+                    saveFileDialogExport.FileName,
+                    sb.ToString(),
+                    Encoding.UTF8);
+
+                MessageBox.Show(
+                    "Karşılaştırma raporu başarıyla kaydedildi.",
+                    "Başarılı",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "Rapor kaydedilemedi.",
+                    "Hata",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
-
-
     }
 }
     
