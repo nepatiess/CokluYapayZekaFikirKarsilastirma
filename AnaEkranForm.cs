@@ -1,8 +1,8 @@
 namespace CokluYapayZekaFikirKarsilastirma
 {
-    public partial class Form1 : Form
+    public partial class AnaEkranForm : Form
     {
-        public Form1()
+        public AnaEkranForm()
         {
             InitializeComponent();
         }

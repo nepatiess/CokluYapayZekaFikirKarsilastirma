@@ -1,6 +1,6 @@
 ﻿namespace CokluYapayZekaFikirKarsilastirma
 {
-    partial class Form4
+    partial class GecmisForm
     {
         /// <summary>
         /// Required designer variable.

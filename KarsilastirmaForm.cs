@@ -13,7 +13,7 @@ using CokluYapayZekaFikirKarsilastirma.Services;
 
 namespace CokluYapayZekaFikirKarsilastirma
 {
-    public partial class Form2 : Form
+    public partial class KarsilastirmaForm : Form
     {
         private readonly string _question;
         private readonly List<AIResponse> _responses;
@@ -21,7 +21,7 @@ namespace CokluYapayZekaFikirKarsilastirma
         private readonly Func<ComparisonResult, Task>? _saveHistory;
         private ComparisonResult? _result;
 
-        public Form2(
+        public KarsilastirmaForm(
         string question,
         IEnumerable<AIResponse> responses,
         ComparisonService service,

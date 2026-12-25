@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace CokluYapayZekaFikirKarsilastirma
 {
-    public partial class Form6 : Form
+    public partial class SorguDetayForm : Form
     {
-        public Form6()
+        public SorguDetayForm()
         {
             InitializeComponent();
         }

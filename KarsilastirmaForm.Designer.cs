@@ -1,6 +1,6 @@
 ﻿namespace CokluYapayZekaFikirKarsilastirma
 {
-    partial class Form2
+    partial class KarsilastirmaForm
     {
         /// <summary>
         /// Required designer variable.
