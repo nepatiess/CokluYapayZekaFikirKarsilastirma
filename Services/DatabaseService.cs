@@ -16,6 +16,15 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
         public string AnalysisStatus { get; set; } = string.Empty;
     }
 
+    public sealed class SavedQueryDetail
+    {
+        public int QuestionId { get; set; }
+        public string QuestionText { get; set; } = string.Empty;
+        public string CreatedAt { get; set; } = string.Empty;
+        public List<(string ModelName, string ResponseText, string Status)> Responses { get; set; } = new();
+        public List<(string Agreement, string Disagreement, string Summary)> Comparisons { get; set; } = new();
+    }
+
     public sealed class DatabaseService
     {
         private readonly string _connectionString;
@@ -27,7 +36,10 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
                 "CokluYapayZekaFikirKarsilastirma",
                 "history.db");
 
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            string? dir = Path.GetDirectoryName(path);
+            if (!string.IsNullOrWhiteSpace(dir))
+                Directory.CreateDirectory(dir);
+
             _connectionString = $"Data Source={path}";
         }
 
@@ -36,7 +48,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             using var conn = new SqliteConnection(_connectionString);
             await conn.OpenAsync();
 
-            string sql = @"
+            const string sql = @"
                 CREATE TABLE IF NOT EXISTS Questions (
                     QuestionId INTEGER PRIMARY KEY AUTOINCREMENT,
                     QuestionText TEXT NOT NULL,
@@ -75,11 +87,11 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             insertQ.CommandText = @"
                 INSERT INTO Questions (QuestionText, CreatedAt) VALUES ($q, $d);
                 SELECT last_insert_rowid();";
-            insertQ.Parameters.AddWithValue("$q", question);
+            insertQ.Parameters.AddWithValue("$q", question ?? string.Empty);
             insertQ.Parameters.AddWithValue("$d", DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
             int qId = Convert.ToInt32(await insertQ.ExecuteScalarAsync());
 
-            foreach (var r in responses)
+            foreach (AIResponse r in responses)
             {
                 var insertR = conn.CreateCommand();
                 insertR.Transaction = tx;
@@ -87,8 +99,8 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
                     INSERT INTO Responses (QuestionId, ModelName, ResponseText, Duration, Status)
                     VALUES ($qid, $m, $txt, $dur, $st);";
                 insertR.Parameters.AddWithValue("$qid", qId);
-                insertR.Parameters.AddWithValue("$m", r.ModelName);
-                insertR.Parameters.AddWithValue("$txt", r.ResponseText);
+                insertR.Parameters.AddWithValue("$m", r.ModelName ?? string.Empty);
+                insertR.Parameters.AddWithValue("$txt", r.ResponseText ?? string.Empty);
                 insertR.Parameters.AddWithValue("$dur", r.ResponseTime);
                 insertR.Parameters.AddWithValue("$st", r.IsSuccess ? "OK" : "ERR");
                 await insertR.ExecuteNonQueryAsync();
@@ -110,7 +122,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             cmd.Parameters.AddWithValue("$qid", questionId);
             cmd.Parameters.AddWithValue("$a", string.Join(" | ", result.AgreementPoints));
             cmd.Parameters.AddWithValue("$d", string.Join(" | ", result.DisagreementPoints));
-            cmd.Parameters.AddWithValue("$s", result.OverallSummary);
+            cmd.Parameters.AddWithValue("$s", result.OverallSummary ?? string.Empty);
             await cmd.ExecuteNonQueryAsync();
         }
 
@@ -154,7 +166,54 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
 
                 list.Add(row);
             }
+
             return list;
+        }
+
+        public async Task<SavedQueryDetail?> GetQueryDetailAsync(int questionId)
+        {
+            using var conn = new SqliteConnection(_connectionString);
+            await conn.OpenAsync();
+
+            SavedQueryDetail? detail = null;
+
+            using (var cmd = conn.CreateCommand())
+            {
+                cmd.CommandText = "SELECT QuestionId, QuestionText, CreatedAt FROM Questions WHERE QuestionId = $id;";
+                cmd.Parameters.AddWithValue("$id", questionId);
+                using var r = await cmd.ExecuteReaderAsync();
+                if (await r.ReadAsync())
+                {
+                    detail = new SavedQueryDetail
+                    {
+                        QuestionId = r.GetInt32(0),
+                        QuestionText = r.GetString(1),
+                        CreatedAt = r.GetString(2)
+                    };
+                }
+            }
+
+            if (detail == null) return null;
+
+            using (var cmd = conn.CreateCommand())
+            {
+                cmd.CommandText = "SELECT ModelName, ResponseText, Status FROM Responses WHERE QuestionId = $id ORDER BY ResponseId;";
+                cmd.Parameters.AddWithValue("$id", questionId);
+                using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    detail.Responses.Add((r.GetString(0), r.GetString(1), r.GetString(2)));
+            }
+
+            using (var cmd = conn.CreateCommand())
+            {
+                cmd.CommandText = "SELECT Agreement, Disagreement, Summary FROM Comparisons WHERE QuestionId = $id ORDER BY ComparisonId;";
+                cmd.Parameters.AddWithValue("$id", questionId);
+                using var r = await cmd.ExecuteReaderAsync();
+                while (await r.ReadAsync())
+                    detail.Comparisons.Add((r.GetString(0), r.GetString(1), r.GetString(2)));
+            }
+
+            return detail;
         }
 
         public async Task DeleteQueryAsync(int questionId)
