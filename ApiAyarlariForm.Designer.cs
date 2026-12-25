@@ -1,6 +1,6 @@
 ﻿namespace CokluYapayZekaFikirKarsilastirma
 {
-    partial class Form5
+    partial class ApiAyarlariForm
     {
         /// <summary>
         /// Required designer variable.
@@ -30,17 +30,17 @@
         {
             SuspendLayout();
             // 
-            // Form5
+            // Form3
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(984, 749);
+            ClientSize = new Size(884, 579);
             Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
             ForeColor = Color.Black;
-            Name = "Form5";
+            Name = "Form3";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Yardım ve Kullanım Kılavuzu";
+            Text = "API Ayarları";
             ResumeLayout(false);
         }
 

@@ -1,6 +1,6 @@
 ﻿namespace CokluYapayZekaFikirKarsilastirma
 {
-    partial class Form6
+    partial class SorguDetayForm
     {
         /// <summary>
         /// Required designer variable.
