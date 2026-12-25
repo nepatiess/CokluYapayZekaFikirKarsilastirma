@@ -109,20 +109,20 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(101, 340);
+            label6.Location = new Point(84, 342);
             label6.Name = "label6";
-            label6.Size = new Size(85, 17);
+            label6.Size = new Size(143, 17);
             label6.TabIndex = 5;
-            label6.Text = "Groq / Llama";
+            label6.Text = "Groq / GPT-OSS, Qwen";
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(101, 414);
+            label7.Location = new Point(12, 416);
             label7.Name = "label7";
-            label7.Size = new Size(125, 17);
+            label7.Size = new Size(225, 17);
             label7.TabIndex = 6;
-            label7.Text = "OpenRouter / Qwen";
+            label7.Text = "OpenRouter / GPT-OSS, Llama, Qwen";
             // 
             // textBox1
             // 
