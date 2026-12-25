@@ -55,11 +55,17 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
                 }
 
                 // Yalnızca ücretsiz modelleri kullan.
-                if (!modelId.EndsWith(":free", StringComparison.Ordinal))
+                bool isFreeModel =
+                    !string.IsNullOrWhiteSpace(modelId) &&
+                    (modelId.EndsWith(":free", StringComparison.Ordinal) ||
+                     string.Equals(modelId, "openrouter/free", StringComparison.OrdinalIgnoreCase));
+
+                if (!isFreeModel)
                 {
                     result.ErrorMessage = "Ücretli model kullanılamaz.";
                     return result;
                 }
+
 
                 var body = new
                 {

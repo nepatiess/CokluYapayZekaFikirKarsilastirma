@@ -57,20 +57,23 @@ namespace CokluYapayZekaFikirKarsilastirma
 
             SetModelControls(true);
             bool geminiHazir = !string.IsNullOrWhiteSpace(settings.GeminiApiKey);
-            bool gptHazir = !string.IsNullOrWhiteSpace(settings.OpenAIApiKey);
             bool groqHazir = !string.IsNullOrWhiteSpace(settings.GroqApiKey);
             bool routerHazir = !string.IsNullOrWhiteSpace(settings.OpenRouterApiKey);
+            bool cloudflareHazir = HasCloudflareSettings();
+            bool cohereHazir = !string.IsNullOrWhiteSpace(settings.CohereApiKey);
 
             checkBox1.Checked = geminiHazir;
-            checkBox2.Checked = !gptHazir && (groqHazir || routerHazir);
-            checkBox3.Checked = false;
-            checkBox4.Checked = HasCloudflareSettings() || routerHazir;
-            checkBox5.Checked = groqHazir || routerHazir;
-            checkBox6.Checked = false; // Kullanıcı Cohere kullanımını seçer.
-            checkBox2.Text = gptHazir ? "GPT (OpenAI)" : "GPT-OSS";
-            groupBox2.Text = checkBox2.Text;
-            checkBox3.Text = groupBox3.Text = "Claude";
-            checkBox6.Text = groupBox6.Text = "Command (Cohere)";
+            checkBox2.Checked = groqHazir;
+            checkBox3.Checked = routerHazir;
+            checkBox4.Checked = cloudflareHazir;
+            checkBox5.Checked = cohereHazir;
+
+            checkBox1.Text = groupBox1.Text = "Google Gemini";
+            checkBox2.Text = groupBox2.Text = "Groq";
+            checkBox3.Text = groupBox3.Text = "OpenRouter";
+            checkBox4.Text = groupBox4.Text = "Cloudflare Workers AI";
+            checkBox5.Text = groupBox5.Text = "Cohere";
+
             ClearResponses();
             progressBar1.Value = 0;
             label3.Text = "Durum: Hazır";
@@ -79,7 +82,7 @@ namespace CokluYapayZekaFikirKarsilastirma
         private void SetModelControls(bool enabled)
         {
             foreach (CheckBox box in new[] { checkBox1, checkBox2, checkBox3,
-                         checkBox4, checkBox5, checkBox6 })
+                         checkBox4, checkBox5 })
                 box.Enabled = enabled;
         }
 
@@ -121,19 +124,16 @@ namespace CokluYapayZekaFikirKarsilastirma
             }
 
             bool geminiHazir = !string.IsNullOrWhiteSpace(settings.GeminiApiKey);
-            bool gptHazir = !string.IsNullOrWhiteSpace(settings.OpenAIApiKey);
-            bool claudeHazir = !string.IsNullOrWhiteSpace(settings.ClaudeApiKey);
             bool groqHazir = !string.IsNullOrWhiteSpace(settings.GroqApiKey);
             bool routerHazir = !string.IsNullOrWhiteSpace(settings.OpenRouterApiKey);
             bool cloudflareHazir = HasCloudflareSettings();
             bool cohereHazir = !string.IsNullOrWhiteSpace(settings.CohereApiKey);
             var eksikler = new List<string>();
-            if (checkBox1.Checked && !geminiHazir) eksikler.Add("Gemini");
-            if (checkBox2.Checked && !gptHazir && !groqHazir && !routerHazir) eksikler.Add("GPT");
-            if (checkBox3.Checked && !claudeHazir) eksikler.Add("Claude");
-            if (checkBox4.Checked && !cloudflareHazir && !routerHazir) eksikler.Add("Llama (Cloudflare bilgileri veya OpenRouter)");
-            if (checkBox5.Checked && !groqHazir && !routerHazir) eksikler.Add("Qwen");
-            if (checkBox6.Checked && !cohereHazir) eksikler.Add("Cohere");
+            if (checkBox1.Checked && !geminiHazir) eksikler.Add("Google Gemini");
+            if (checkBox2.Checked && !groqHazir) eksikler.Add("Groq");
+            if (checkBox3.Checked && !routerHazir) eksikler.Add("OpenRouter");
+            if (checkBox4.Checked && !cloudflareHazir) eksikler.Add("Cloudflare Workers AI");
+            if (checkBox5.Checked && !cohereHazir) eksikler.Add("Cohere");
             if (eksikler.Count > 0)
             {
                 MessageBox.Show("API ayarları eksik modeller:\n" + string.Join("\n", eksikler));
@@ -144,51 +144,21 @@ namespace CokluYapayZekaFikirKarsilastirma
             if (checkBox1.Checked)
                 models.Add((new GeminiService(settings.GeminiApiKey), richTextBox1, "Gemini"));
             if (checkBox2.Checked)
-            {
-                if (gptHazir)
-                    models.Add((new OpenAIService(settings.OpenAIApiKey), richTextBox2, "GPT"));
-                else if (groqHazir)
-                    models.Add((new GroqModelService(settings.GroqApiKey, "openai/gpt-oss-20b", "GPT-OSS"), richTextBox2, "GPT-OSS"));
-                else
-                    models.Add((new OpenRouterModelService(settings.OpenRouterApiKey, "openai/gpt-oss-20b:free", "GPT-OSS"), richTextBox2, "GPT-OSS"));
-            }
+                models.Add((new GroqModelService(settings.GroqApiKey, "openai/gpt-oss-20b", "Groq"), richTextBox2, "Groq"));
             if (checkBox3.Checked)
-                models.Add((new ClaudeService(settings.ClaudeApiKey), richTextBox3, "Claude"));
+                models.Add((new OpenRouterModelService(settings.OpenRouterApiKey, "openrouter/free", "OpenRouter"), richTextBox3, "OpenRouter"));
             if (checkBox4.Checked)
-            {
-                if (cloudflareHazir)
-                    models.Add((new CloudflareService(settings.CloudflareApiToken, settings.CloudflareAccountId), richTextBox4, "Llama"));
-                else
-                    models.Add((new OpenRouterModelService(settings.OpenRouterApiKey, "meta-llama/llama-3.3-70b-instruct:free", "Llama"), richTextBox4, "Llama"));
-            }
+                models.Add((new CloudflareService(settings.CloudflareApiToken, settings.CloudflareAccountId), richTextBox4, "Cloudflare Workers AI"));
             if (checkBox5.Checked)
-            {
-                if (groqHazir)
-                    models.Add((new GroqModelService(settings.GroqApiKey, "qwen/qwen3.8-27b", "Qwen"), richTextBox5, "Qwen"));
-                else
-                    models.Add((new OpenRouterModelService(settings.OpenRouterApiKey, "qwen/qwen3-32b:free", "Qwen"), richTextBox5, "Qwen"));
-            }
-            if (checkBox6.Checked)
-                models.Add((new CohereService(settings.CohereApiKey), richTextBox6, "Command (Cohere)"));
+                models.Add((new CohereService(settings.CohereApiKey), richTextBox5, "Cohere"));
 
             if (models.Count == 0)
             {
                 MessageBox.Show("En az bir model seçiniz.");
                 return;
             }
-            if (models.Count > 5)
-            {
-                MessageBox.Show("Bir sorguda en fazla beş model seçebilirsiniz.");
-                return;
-            }
-            if ((checkBox2.Checked && gptHazir) || checkBox3.Checked ||
-                (checkBox4.Checked && cloudflareHazir) || checkBox6.Checked)
-            {
-                var onay = MessageBox.Show(
-                    "Seçilen API servisleri, hesabın planına ve kullanım kotasına göre ücret oluşturabilir. Devam etmek istiyor musunuz?",
-                    "API Kullanım Uyarısı", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
-                if (onay != DialogResult.Yes) return;
-            }
+
+
 
             isQueryRunning = true;
             button1.Enabled = button2.Enabled = button3.Enabled = false;
@@ -234,8 +204,8 @@ namespace CokluYapayZekaFikirKarsilastirma
                 {
                     string message = response.ErrorMessage ?? "Model cevabı alınamadı.";
                     foreach (string key in new[] { settings.GeminiApiKey, settings.OpenAIApiKey,
-                        settings.ClaudeApiKey, settings.GroqApiKey, settings.OpenRouterApiKey,
-                        settings.CloudflareApiToken, settings.CohereApiKey })
+                settings.ClaudeApiKey, settings.GroqApiKey, settings.OpenRouterApiKey,
+                settings.CloudflareApiToken, settings.CohereApiKey })
                         if (!string.IsNullOrWhiteSpace(key)) message = message.Replace(key, "***");
                     response.ErrorMessage = message;
                 }
@@ -356,7 +326,7 @@ namespace CokluYapayZekaFikirKarsilastirma
         private void ClearResponses()
         {
             foreach (RichTextBox box in new[] { richTextBox1, richTextBox2, richTextBox3,
-                         richTextBox4, richTextBox5, richTextBox6 })
+                         richTextBox4, richTextBox5 })
                 box.Clear();
             lastResponses.Clear();
             lastQuestion = "";
