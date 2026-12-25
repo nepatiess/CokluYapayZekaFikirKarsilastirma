@@ -38,6 +38,17 @@ namespace CokluYapayZekaFikirKarsilastirma
             dgvHistory.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(HistoryRow.CreatedAt), HeaderText = "Tarih", Width = 140 });
             dgvHistory.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(HistoryRow.ModelCount), HeaderText = "Model Sayısı", Width = 95 });
             dgvHistory.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = nameof(HistoryRow.AnalysisStatus), HeaderText = "Analiz Durumu", Width = 120 });
+
+            dgvHistory.Columns[0].FillWeight = 5;
+            dgvHistory.Columns[1].FillWeight = 45;
+            dgvHistory.Columns[2].FillWeight = 20;
+            dgvHistory.Columns[3].FillWeight = 10;
+            dgvHistory.Columns[4].FillWeight = 20;
+
+            foreach (DataGridViewColumn column in dgvHistory.Columns)
+            {
+                column.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            }
         }
 
         private void WireEvents()

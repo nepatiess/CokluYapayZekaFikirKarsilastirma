@@ -15,45 +15,78 @@ namespace CokluYapayZekaFikirKarsilastirma
         private readonly Label[] statusLabels;
         private readonly Button[] testButtons;
 
+        private string cloudflareAccountId = "";
+
         public ApiAyarlariForm()
         {
             InitializeComponent();
 
+            // Sağlayıcıların kod içerisindeki sırası
             keyBoxes = new[]
             {
-                textBox1, textBox2, textBox3,
-                textBox4, textBox5
+                textBox1, // Gemini
+                textBox2, // OpenAI
+                textBox3, // Claude
+                textBox4, // Groq
+                textBox5, // OpenRouter
+                textBox6, // Cloudflare
+                textBox7  // Cohere
             };
 
+            // Senin tasarımındaki durum Label'ları
             statusLabels = new[]
             {
-                label8, label9, label10,
-                label11, label12
+                label8,  // Gemini
+                label14, // OpenAI
+                label13, // Claude
+                label9,  // Groq
+                label10, // OpenRouter
+                label11, // Cloudflare
+                label12  // Cohere
             };
 
             testButtons = new[]
             {
-                button1, button2, button3,
-                button4, button5
+                button1, // Gemini
+                button2, // OpenAI
+                button3, // Claude
+                button4, // Groq
+                button5, // OpenRouter
+                button8, // Cloudflare
+                button9  // Cohere
             };
 
             // API anahtarı alma bağlantıları
+
             linkLabel1.LinkClicked += (s, e) =>
-                OpenLink("https://aistudio.google.com/apikey");
+                OpenLink(
+                    "https://aistudio.google.com/apikey");
 
             linkLabel2.LinkClicked += (s, e) =>
-                OpenLink("https://platform.openai.com/api-keys");
+                OpenLink(
+                    "https://console.groq.com/keys");
 
             linkLabel3.LinkClicked += (s, e) =>
-                OpenLink("https://console.anthropic.com/");
+                OpenLink(
+                    "https://openrouter.ai/settings/keys");
 
             linkLabel4.LinkClicked += (s, e) =>
-                OpenLink("https://console.groq.com/keys");
+                OpenLink(
+                    "https://dash.cloudflare.com/");
 
             linkLabel5.LinkClicked += (s, e) =>
-                OpenLink("https://openrouter.ai/keys");
+                OpenLink(
+                    "https://dashboard.cohere.com/api-keys");
 
-            // API bağlantı testleri
+            linkLabel6.LinkClicked += (s, e) =>
+                OpenLink(
+                    "https://console.anthropic.com/");
+
+            linkLabel7.LinkClicked += (s, e) =>
+                OpenLink(
+                    "https://platform.openai.com/api-keys");
+
+            // Test butonlarının olay bağlantıları
             for (int i = 0; i < testButtons.Length; i++)
             {
                 int index = i;
@@ -64,19 +97,25 @@ namespace CokluYapayZekaFikirKarsilastirma
                 keyBoxes[i].TextChanged += (s, e) =>
                 {
                     statusLabels[index].Text =
-                        string.IsNullOrWhiteSpace(keyBoxes[index].Text)
+                        string.IsNullOrWhiteSpace(
+                            keyBoxes[index].Text)
                         ? "Tanımlanmadı"
                         : "Test edilmedi";
 
-                    statusLabels[index].ForeColor = Color.Gray;
+                    statusLabels[index].ForeColor =
+                        Color.Gray;
                 };
 
                 keyBoxes[i].UseSystemPasswordChar = true;
             }
 
+            // Anahtarları göster / gizle
             checkBox1.CheckedChanged += ShowHideKeys;
+
+            // Kaydet ve Devam Et
             button6.Click += SaveSettings;
 
+            // Kapat
             button7.Click += (s, e) =>
             {
                 DialogResult = DialogResult.Cancel;
@@ -86,18 +125,25 @@ namespace CokluYapayZekaFikirKarsilastirma
             Load += ApiAyarlariForm_Load;
         }
 
-        // Kaydedilmiş API anahtarlarını yükle
-        private void ApiAyarlariForm_Load(object? sender, EventArgs e)
+        // Kaydedilen API ayarlarını yükle
+        private void ApiAyarlariForm_Load(
+            object? sender, EventArgs e)
         {
             try
             {
-                ApiSettings settings = ApiKeyService.Load();
+                ApiSettings settings =
+                    ApiKeyService.Load();
 
                 textBox1.Text = settings.GeminiApiKey;
                 textBox2.Text = settings.OpenAIApiKey;
                 textBox3.Text = settings.ClaudeApiKey;
                 textBox4.Text = settings.GroqApiKey;
                 textBox5.Text = settings.OpenRouterApiKey;
+                textBox6.Text = settings.CloudflareApiToken;
+                textBox7.Text = settings.CohereApiKey;
+
+                cloudflareAccountId =
+                    settings.CloudflareAccountId;
             }
             catch (Exception)
             {
@@ -122,42 +168,158 @@ namespace CokluYapayZekaFikirKarsilastirma
             }
             catch (Exception)
             {
-                MessageBox.Show("Bağlantı açılamadı.");
+                MessageBox.Show(
+                    "Bağlantı açılamadı.");
             }
         }
 
         // API anahtarlarını göster veya gizle
-        private void ShowHideKeys(object? sender, EventArgs e)
+        private void ShowHideKeys(
+            object? sender, EventArgs e)
         {
             foreach (TextBox box in keyBoxes)
             {
-                box.UseSystemPasswordChar = !checkBox1.Checked;
+                box.UseSystemPasswordChar =
+                    !checkBox1.Checked;
             }
         }
 
-        // Seçilen API bağlantısını test et
+        // Cloudflare Account ID giriş penceresi
+        private bool AskCloudflareAccountId()
+        {
+            using Form dialog = new Form
+            {
+                Text = "Cloudflare Hesap Bilgileri",
+                ClientSize = new Size(450, 165),
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false,
+                ShowInTaskbar = false
+            };
+
+            Label info = new Label
+            {
+                Text = "Cloudflare Account ID bilginizi giriniz:",
+                Location = new Point(20, 20),
+                AutoSize = true
+            };
+
+            TextBox input = new TextBox
+            {
+                Location = new Point(20, 50),
+                Size = new Size(410, 30),
+                Text = cloudflareAccountId,
+                MaxLength = 32
+            };
+
+            Button okButton = new Button
+            {
+                Text = "Tamam",
+                Location = new Point(220, 110),
+                Size = new Size(100, 35),
+                DialogResult = DialogResult.OK
+            };
+
+            Button cancelButton = new Button
+            {
+                Text = "İptal",
+                Location = new Point(330, 110),
+                Size = new Size(100, 35),
+                DialogResult = DialogResult.Cancel
+            };
+
+            dialog.Controls.Add(info);
+            dialog.Controls.Add(input);
+            dialog.Controls.Add(okButton);
+            dialog.Controls.Add(cancelButton);
+
+            dialog.AcceptButton = okButton;
+            dialog.CancelButton = cancelButton;
+
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+                return false;
+
+            string value = input.Text.Trim();
+
+            if (value.Length != 32 ||
+                !value.All(Uri.IsHexDigit))
+            {
+                MessageBox.Show(
+                    "Geçerli bir Cloudflare Account ID giriniz.",
+                    "Uyarı",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+
+            cloudflareAccountId = value;
+
+            return true;
+        }
+
+        // API bağlantısını test et
         private async Task TestConnectionAsync(int index)
         {
-            string apiKey = keyBoxes[index].Text.Trim();
+            string apiKey =
+                keyBoxes[index].Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                statusLabels[index].Text =
+                    "Anahtar eksik";
+
+                statusLabels[index].ForeColor =
+                    Color.Red;
+
+                return;
+            }
+
+            // Cloudflare için ek hesap bilgisi iste.
+            // Önceden kayıtlı ID varsa kutuda hazır gelir.
+            if (index == 5)
+            {
+                if (!AskCloudflareAccountId())
+                    return;
+            }
+
+            string testedAccountId =
+                index == 5 ? cloudflareAccountId : "";
 
             testButtons[index].Enabled = false;
-            statusLabels[index].Text = "Test ediliyor...";
-            statusLabels[index].ForeColor = Color.DarkOrange;
+
+            statusLabels[index].Text =
+                "Test ediliyor...";
+
+            statusLabels[index].ForeColor =
+                Color.DarkOrange;
 
             try
             {
-                var result = await ApiTestService.TestAsync(
-                    index, apiKey);
+                var result =
+                    await ApiTestService.TestAsync(
+                        index,
+                        apiKey,
+                        testedAccountId);
 
                 if (IsDisposed)
                     return;
 
+                // Test sırasında değiştirilmiş anahtara
+                // eski test sonucunu yazma.
                 if (keyBoxes[index].Text.Trim() != apiKey)
                     return;
 
-                statusLabels[index].Text = result.Message;
+                if (index == 5 &&
+                    cloudflareAccountId != testedAccountId)
+                    return;
 
-                statusLabels[index].ForeColor = result.Success
+                statusLabels[index].Text =
+                    result.Message;
+
+                statusLabels[index].ForeColor =
+                    result.Success
                     ? Color.Green
                     : Color.Red;
             }
@@ -169,7 +331,8 @@ namespace CokluYapayZekaFikirKarsilastirma
         }
 
         // API anahtarlarını kaydet
-        private void SaveSettings(object? sender, EventArgs e)
+        private void SaveSettings(
+            object? sender, EventArgs e)
         {
             if (keyBoxes.All(box =>
                 string.IsNullOrWhiteSpace(box.Text)))
@@ -183,13 +346,45 @@ namespace CokluYapayZekaFikirKarsilastirma
                 return;
             }
 
+            // Cloudflare anahtarı girilmiş fakat
+            // Account ID girilmemişse kullanıcıdan iste.
+            if (!string.IsNullOrWhiteSpace(textBox6.Text))
+            {
+                if (cloudflareAccountId.Length != 32 ||
+                    !cloudflareAccountId.All(Uri.IsHexDigit))
+                {
+                    if (!AskCloudflareAccountId())
+                        return;
+                }
+            }
+
             ApiSettings settings = new ApiSettings
             {
-                GeminiApiKey = textBox1.Text.Trim(),
-                OpenAIApiKey = textBox2.Text.Trim(),
-                ClaudeApiKey = textBox3.Text.Trim(),
-                GroqApiKey = textBox4.Text.Trim(),
-                OpenRouterApiKey = textBox5.Text.Trim()
+                GeminiApiKey =
+                    textBox1.Text.Trim(),
+
+                OpenAIApiKey =
+                    textBox2.Text.Trim(),
+
+                ClaudeApiKey =
+                    textBox3.Text.Trim(),
+
+                GroqApiKey =
+                    textBox4.Text.Trim(),
+
+                OpenRouterApiKey =
+                    textBox5.Text.Trim(),
+
+                CloudflareApiToken =
+                    textBox6.Text.Trim(),
+
+                CloudflareAccountId =
+                    string.IsNullOrWhiteSpace(textBox6.Text)
+                    ? ""
+                    : cloudflareAccountId,
+
+                CohereApiKey =
+                    textBox7.Text.Trim()
             };
 
             try
@@ -203,6 +398,7 @@ namespace CokluYapayZekaFikirKarsilastirma
                     MessageBoxIcon.Information);
 
                 DialogResult = DialogResult.OK;
+
                 Close();
             }
             catch (Exception)

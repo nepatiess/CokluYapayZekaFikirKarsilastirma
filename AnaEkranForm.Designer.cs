@@ -47,7 +47,6 @@
             button3 = new Button();
             tableLayoutPanel1 = new TableLayoutPanel();
             groupBox5 = new GroupBox();
-            richTextBox5 = new RichTextBox();
             groupBox4 = new GroupBox();
             richTextBox4 = new RichTextBox();
             groupBox3 = new GroupBox();
@@ -57,6 +56,10 @@
             groupBox1 = new GroupBox();
             richTextBox1 = new RichTextBox();
             progressBar1 = new ProgressBar();
+            richTextBox5 = new RichTextBox();
+            groupBox6 = new GroupBox();
+            richTextBox6 = new RichTextBox();
+            checkBox6 = new CheckBox();
             menuStrip1.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             groupBox5.SuspendLayout();
@@ -64,6 +67,7 @@
             groupBox3.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox1.SuspendLayout();
+            groupBox6.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
@@ -152,7 +156,7 @@
             // checkBox2
             // 
             checkBox2.AutoSize = true;
-            checkBox2.Location = new Point(311, 243);
+            checkBox2.Location = new Point(244, 243);
             checkBox2.Name = "checkBox2";
             checkBox2.Size = new Size(50, 21);
             checkBox2.TabIndex = 6;
@@ -162,7 +166,7 @@
             // checkBox3
             // 
             checkBox3.AutoSize = true;
-            checkBox3.Location = new Point(636, 243);
+            checkBox3.Location = new Point(471, 243);
             checkBox3.Name = "checkBox3";
             checkBox3.Size = new Size(67, 21);
             checkBox3.TabIndex = 7;
@@ -172,7 +176,7 @@
             // checkBox4
             // 
             checkBox4.AutoSize = true;
-            checkBox4.Location = new Point(923, 243);
+            checkBox4.Location = new Point(721, 243);
             checkBox4.Name = "checkBox4";
             checkBox4.Size = new Size(61, 21);
             checkBox4.TabIndex = 8;
@@ -182,7 +186,7 @@
             // checkBox5
             // 
             checkBox5.AutoSize = true;
-            checkBox5.Location = new Point(1199, 243);
+            checkBox5.Location = new Point(964, 243);
             checkBox5.Name = "checkBox5";
             checkBox5.Size = new Size(60, 21);
             checkBox5.TabIndex = 9;
@@ -230,21 +234,21 @@
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            tableLayoutPanel1.ColumnCount = 5;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
+            tableLayoutPanel1.ColumnCount = 3;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333359F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333359F));
             tableLayoutPanel1.Controls.Add(groupBox5, 4, 0);
             tableLayoutPanel1.Controls.Add(groupBox4, 3, 0);
             tableLayoutPanel1.Controls.Add(groupBox3, 2, 0);
             tableLayoutPanel1.Controls.Add(groupBox2, 1, 0);
             tableLayoutPanel1.Controls.Add(groupBox1, 0, 0);
+            tableLayoutPanel1.Controls.Add(groupBox6, 2, 1);
             tableLayoutPanel1.Location = new Point(33, 352);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.RowCount = 1;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            tableLayoutPanel1.RowCount = 2;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             tableLayoutPanel1.Size = new Size(1299, 366);
             tableLayoutPanel1.TabIndex = 16;
             // 
@@ -252,34 +256,22 @@
             // 
             groupBox5.Controls.Add(richTextBox5);
             groupBox5.Dock = DockStyle.Fill;
-            groupBox5.Location = new Point(1042, 3);
+            groupBox5.Location = new Point(438, 186);
             groupBox5.Margin = new Padding(6, 3, 6, 3);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(251, 360);
+            groupBox5.Size = new Size(421, 177);
             groupBox5.TabIndex = 18;
             groupBox5.TabStop = false;
             groupBox5.Text = "Qwen";
-            // 
-            // richTextBox5
-            // 
-            richTextBox5.BackColor = Color.White;
-            richTextBox5.Dock = DockStyle.Fill;
-            richTextBox5.Location = new Point(3, 21);
-            richTextBox5.Name = "richTextBox5";
-            richTextBox5.ReadOnly = true;
-            richTextBox5.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox5.Size = new Size(245, 336);
-            richTextBox5.TabIndex = 0;
-            richTextBox5.Text = "";
             // 
             // groupBox4
             // 
             groupBox4.Controls.Add(richTextBox4);
             groupBox4.Dock = DockStyle.Fill;
-            groupBox4.Location = new Point(783, 3);
+            groupBox4.Location = new Point(6, 186);
             groupBox4.Margin = new Padding(6, 3, 6, 3);
             groupBox4.Name = "groupBox4";
-            groupBox4.Size = new Size(247, 360);
+            groupBox4.Size = new Size(420, 177);
             groupBox4.TabIndex = 17;
             groupBox4.TabStop = false;
             groupBox4.Text = "Llama";
@@ -292,7 +284,7 @@
             richTextBox4.Name = "richTextBox4";
             richTextBox4.ReadOnly = true;
             richTextBox4.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox4.Size = new Size(241, 336);
+            richTextBox4.Size = new Size(414, 153);
             richTextBox4.TabIndex = 0;
             richTextBox4.Text = "";
             // 
@@ -300,10 +292,10 @@
             // 
             groupBox3.Controls.Add(richTextBox3);
             groupBox3.Dock = DockStyle.Fill;
-            groupBox3.Location = new Point(524, 3);
+            groupBox3.Location = new Point(871, 3);
             groupBox3.Margin = new Padding(6, 3, 6, 3);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(247, 360);
+            groupBox3.Size = new Size(422, 177);
             groupBox3.TabIndex = 16;
             groupBox3.TabStop = false;
             groupBox3.Text = "Claude";
@@ -316,7 +308,7 @@
             richTextBox3.Name = "richTextBox3";
             richTextBox3.ReadOnly = true;
             richTextBox3.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox3.Size = new Size(241, 336);
+            richTextBox3.Size = new Size(416, 153);
             richTextBox3.TabIndex = 0;
             richTextBox3.Text = "";
             // 
@@ -324,10 +316,10 @@
             // 
             groupBox2.Controls.Add(richTextBox2);
             groupBox2.Dock = DockStyle.Fill;
-            groupBox2.Location = new Point(265, 3);
+            groupBox2.Location = new Point(438, 3);
             groupBox2.Margin = new Padding(6, 3, 6, 3);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(247, 360);
+            groupBox2.Size = new Size(421, 177);
             groupBox2.TabIndex = 15;
             groupBox2.TabStop = false;
             groupBox2.Text = "GPT";
@@ -340,7 +332,7 @@
             richTextBox2.Name = "richTextBox2";
             richTextBox2.ReadOnly = true;
             richTextBox2.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox2.Size = new Size(241, 336);
+            richTextBox2.Size = new Size(415, 153);
             richTextBox2.TabIndex = 0;
             richTextBox2.Text = "";
             // 
@@ -351,7 +343,7 @@
             groupBox1.Location = new Point(6, 3);
             groupBox1.Margin = new Padding(6, 3, 6, 3);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(247, 360);
+            groupBox1.Size = new Size(420, 177);
             groupBox1.TabIndex = 14;
             groupBox1.TabStop = false;
             groupBox1.Text = "Gemini";
@@ -364,7 +356,7 @@
             richTextBox1.Name = "richTextBox1";
             richTextBox1.ReadOnly = true;
             richTextBox1.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox1.Size = new Size(241, 336);
+            richTextBox1.Size = new Size(414, 153);
             richTextBox1.TabIndex = 0;
             richTextBox1.Text = "";
             // 
@@ -376,12 +368,60 @@
             progressBar1.Size = new Size(1267, 16);
             progressBar1.TabIndex = 16;
             // 
+            // richTextBox5
+            // 
+            richTextBox5.BackColor = Color.White;
+            richTextBox5.Dock = DockStyle.Fill;
+            richTextBox5.Location = new Point(3, 21);
+            richTextBox5.Name = "richTextBox5";
+            richTextBox5.ReadOnly = true;
+            richTextBox5.ScrollBars = RichTextBoxScrollBars.Vertical;
+            richTextBox5.Size = new Size(415, 153);
+            richTextBox5.TabIndex = 1;
+            richTextBox5.Text = "";
+            // 
+            // groupBox6
+            // 
+            groupBox6.Controls.Add(richTextBox6);
+            groupBox6.Dock = DockStyle.Fill;
+            groupBox6.Location = new Point(868, 186);
+            groupBox6.Name = "groupBox6";
+            groupBox6.Size = new Size(428, 177);
+            groupBox6.TabIndex = 19;
+            groupBox6.TabStop = false;
+            groupBox6.Text = "Command (Cohere)";
+            // 
+            // richTextBox6
+            // 
+            richTextBox6.BackColor = Color.White;
+            richTextBox6.Dock = DockStyle.Fill;
+            richTextBox6.ForeColor = Color.Black;
+            richTextBox6.Location = new Point(3, 21);
+            richTextBox6.Name = "richTextBox6";
+            richTextBox6.ReadOnly = true;
+            richTextBox6.ScrollBars = RichTextBoxScrollBars.Vertical;
+            richTextBox6.Size = new Size(422, 153);
+            richTextBox6.TabIndex = 0;
+            richTextBox6.TabStop = false;
+            richTextBox6.Text = "";
+            // 
+            // checkBox6
+            // 
+            checkBox6.AutoSize = true;
+            checkBox6.Location = new Point(1144, 243);
+            checkBox6.Name = "checkBox6";
+            checkBox6.Size = new Size(141, 21);
+            checkBox6.TabIndex = 17;
+            checkBox6.Text = "Command (Cohere)";
+            checkBox6.UseVisualStyleBackColor = true;
+            // 
             // AnaEkranForm
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1334, 811);
+            Controls.Add(checkBox6);
             Controls.Add(progressBar1);
             Controls.Add(button3);
             Controls.Add(button2);
@@ -412,6 +452,7 @@
             groupBox3.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
             groupBox1.ResumeLayout(false);
+            groupBox6.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -434,7 +475,6 @@
         private TableLayoutPanel tableLayoutPanel1;
         private ProgressBar progressBar1;
         private GroupBox groupBox5;
-        private RichTextBox richTextBox5;
         private GroupBox groupBox4;
         private RichTextBox richTextBox4;
         private GroupBox groupBox3;
@@ -447,5 +487,9 @@
         private ToolStripMenuItem aPIAyarlarıToolStripMenuItem;
         private ToolStripMenuItem sorguGeçmişiToolStripMenuItem;
         private ToolStripMenuItem yardımToolStripMenuItem;
+        private RichTextBox richTextBox5;
+        private GroupBox groupBox6;
+        private RichTextBox richTextBox6;
+        private CheckBox checkBox6;
     }
 }
