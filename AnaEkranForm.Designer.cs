@@ -72,32 +72,32 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { anaSayfaToolStripMenuItem, aPIAyarlarıToolStripMenuItem, sorguGeçmişiToolStripMenuItem, yardımToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1334, 28);
+            menuStrip1.Size = new Size(1334, 24);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
             // anaSayfaToolStripMenuItem
             // 
             anaSayfaToolStripMenuItem.Name = "anaSayfaToolStripMenuItem";
-            anaSayfaToolStripMenuItem.Size = new Size(89, 24);
+            anaSayfaToolStripMenuItem.Size = new Size(71, 20);
             anaSayfaToolStripMenuItem.Text = "Ana Sayfa";
             // 
             // aPIAyarlarıToolStripMenuItem
             // 
             aPIAyarlarıToolStripMenuItem.Name = "aPIAyarlarıToolStripMenuItem";
-            aPIAyarlarıToolStripMenuItem.Size = new Size(100, 24);
+            aPIAyarlarıToolStripMenuItem.Size = new Size(80, 20);
             aPIAyarlarıToolStripMenuItem.Text = "API Ayarları";
             // 
             // sorguGeçmişiToolStripMenuItem
             // 
             sorguGeçmişiToolStripMenuItem.Name = "sorguGeçmişiToolStripMenuItem";
-            sorguGeçmişiToolStripMenuItem.Size = new Size(118, 24);
+            sorguGeçmişiToolStripMenuItem.Size = new Size(95, 20);
             sorguGeçmişiToolStripMenuItem.Text = "Sorgu Geçmişi";
             // 
             // yardımToolStripMenuItem
             // 
             yardımToolStripMenuItem.Name = "yardımToolStripMenuItem";
-            yardımToolStripMenuItem.Size = new Size(69, 24);
+            yardımToolStripMenuItem.Size = new Size(56, 20);
             yardımToolStripMenuItem.Text = "Yardım";
             // 
             // label1
@@ -106,7 +106,7 @@
             label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 162);
             label1.Location = new Point(459, 24);
             label1.Name = "label1";
-            label1.Size = new Size(426, 32);
+            label1.Size = new Size(426, 53);
             label1.TabIndex = 1;
             label1.Text = "Çoklu Yapay Zekâ Fikir Karşılaştırma";
             label1.TextAlign = ContentAlignment.MiddleCenter;
@@ -117,7 +117,7 @@
             label2.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 162);
             label2.Location = new Point(38, 92);
             label2.Name = "label2";
-            label2.Size = new Size(156, 25);
+            label2.Size = new Size(125, 20);
             label2.TabIndex = 2;
             label2.Text = "Sorunuzu giriniz:";
             // 
@@ -127,7 +127,7 @@
             label3.AutoSize = true;
             label3.Location = new Point(38, 758);
             label3.Name = "label3";
-            label3.Size = new Size(111, 23);
+            label3.Size = new Size(84, 17);
             label3.TabIndex = 3;
             label3.Text = "Durum: Hazır";
             // 
@@ -145,7 +145,7 @@
             checkBox1.AutoSize = true;
             checkBox1.Location = new Point(108, 239);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(146, 27);
+            checkBox1.Size = new Size(114, 21);
             checkBox1.TabIndex = 5;
             checkBox1.Text = "Google Gemini";
             checkBox1.UseVisualStyleBackColor = true;
@@ -155,7 +155,7 @@
             checkBox2.AutoSize = true;
             checkBox2.Location = new Point(386, 239);
             checkBox2.Name = "checkBox2";
-            checkBox2.Size = new Size(70, 27);
+            checkBox2.Size = new Size(57, 21);
             checkBox2.TabIndex = 6;
             checkBox2.Text = "Groq";
             checkBox2.UseVisualStyleBackColor = true;
@@ -165,7 +165,7 @@
             checkBox3.AutoSize = true;
             checkBox3.Location = new Point(591, 239);
             checkBox3.Name = "checkBox3";
-            checkBox3.Size = new Size(125, 27);
+            checkBox3.Size = new Size(98, 21);
             checkBox3.TabIndex = 7;
             checkBox3.Text = "OpenRouter";
             checkBox3.UseVisualStyleBackColor = true;
@@ -175,7 +175,7 @@
             checkBox4.AutoSize = true;
             checkBox4.Location = new Point(827, 239);
             checkBox4.Name = "checkBox4";
-            checkBox4.Size = new Size(200, 27);
+            checkBox4.Size = new Size(156, 21);
             checkBox4.TabIndex = 8;
             checkBox4.Text = "CloudFlare Workers AI";
             checkBox4.UseVisualStyleBackColor = true;
@@ -185,7 +185,7 @@
             checkBox5.AutoSize = true;
             checkBox5.Location = new Point(1122, 239);
             checkBox5.Name = "checkBox5";
-            checkBox5.Size = new Size(87, 27);
+            checkBox5.Size = new Size(69, 21);
             checkBox5.TabIndex = 9;
             checkBox5.Text = "Cohere";
             checkBox5.UseVisualStyleBackColor = true;
@@ -264,11 +264,11 @@
             // 
             richTextBox5.BackColor = Color.White;
             richTextBox5.Dock = DockStyle.Fill;
-            richTextBox5.Location = new Point(3, 25);
+            richTextBox5.Location = new Point(3, 21);
             richTextBox5.Name = "richTextBox5";
             richTextBox5.ReadOnly = true;
             richTextBox5.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox5.Size = new Size(415, 149);
+            richTextBox5.Size = new Size(415, 153);
             richTextBox5.TabIndex = 1;
             richTextBox5.Text = "";
             // 
@@ -288,11 +288,11 @@
             // 
             richTextBox4.BackColor = Color.White;
             richTextBox4.Dock = DockStyle.Fill;
-            richTextBox4.Location = new Point(3, 25);
+            richTextBox4.Location = new Point(3, 21);
             richTextBox4.Name = "richTextBox4";
             richTextBox4.ReadOnly = true;
             richTextBox4.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox4.Size = new Size(414, 149);
+            richTextBox4.Size = new Size(414, 153);
             richTextBox4.TabIndex = 0;
             richTextBox4.Text = "";
             // 
@@ -312,11 +312,11 @@
             // 
             richTextBox3.BackColor = Color.White;
             richTextBox3.Dock = DockStyle.Fill;
-            richTextBox3.Location = new Point(3, 25);
+            richTextBox3.Location = new Point(3, 21);
             richTextBox3.Name = "richTextBox3";
             richTextBox3.ReadOnly = true;
             richTextBox3.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox3.Size = new Size(416, 149);
+            richTextBox3.Size = new Size(416, 153);
             richTextBox3.TabIndex = 0;
             richTextBox3.Text = "";
             // 
@@ -336,11 +336,11 @@
             // 
             richTextBox2.BackColor = Color.White;
             richTextBox2.Dock = DockStyle.Fill;
-            richTextBox2.Location = new Point(3, 25);
+            richTextBox2.Location = new Point(3, 21);
             richTextBox2.Name = "richTextBox2";
             richTextBox2.ReadOnly = true;
             richTextBox2.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox2.Size = new Size(415, 149);
+            richTextBox2.Size = new Size(415, 153);
             richTextBox2.TabIndex = 0;
             richTextBox2.Text = "";
             // 
@@ -360,11 +360,11 @@
             // 
             richTextBox1.BackColor = Color.White;
             richTextBox1.Dock = DockStyle.Fill;
-            richTextBox1.Location = new Point(3, 25);
+            richTextBox1.Location = new Point(3, 21);
             richTextBox1.Name = "richTextBox1";
             richTextBox1.ReadOnly = true;
             richTextBox1.ScrollBars = RichTextBoxScrollBars.Vertical;
-            richTextBox1.Size = new Size(414, 149);
+            richTextBox1.Size = new Size(414, 153);
             richTextBox1.TabIndex = 0;
             richTextBox1.Text = "";
             // 
@@ -378,7 +378,7 @@
             // 
             // AnaEkranForm
             // 
-            AutoScaleDimensions = new SizeF(9F, 21F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1334, 811);

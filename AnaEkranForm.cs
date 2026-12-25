@@ -29,7 +29,8 @@ namespace CokluYapayZekaFikirKarsilastirma
             menuStrip1.Items[2].Click += SorguGecmisi_Click;
             menuStrip1.Items[2].Enabled = true;
             // Yardım formu ayrı olarak bağlanacak.
-            menuStrip1.Items[3].Enabled = false;
+            menuStrip1.Items[3].Enabled = true;
+            menuStrip1.Items[3].Click += Yardim_Click;
             button2.Enabled = false;
         }
 
@@ -347,6 +348,12 @@ namespace CokluYapayZekaFikirKarsilastirma
         {
             using var form = new ApiAyarlariForm();
             if (form.ShowDialog(this) == DialogResult.OK) LoadApiSettings();
+        }
+
+        private void Yardim_Click(object? sender, EventArgs e)
+        {
+            using YardimForm form = new YardimForm();
+            form.ShowDialog(this);
         }
     }
 }
