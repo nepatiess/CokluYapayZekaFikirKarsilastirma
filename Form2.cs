@@ -90,6 +90,8 @@ namespace CokluYapayZekaFikirKarsilastirma
             sb.AppendLine("Özet:\n" + _result.OverallSummary);
             File.WriteAllText(saveFileDialogExport.FileName, sb.ToString(), Encoding.UTF8);
         }
+
+
     }
 }
     
