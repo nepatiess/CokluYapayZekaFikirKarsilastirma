@@ -2,16 +2,18 @@ namespace CokluYapayZekaFikirKarsilastirma
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new ApiAyarlariForm());
+
+            using (ApiAyarlariForm apiForm = new ApiAyarlariForm())
+            {
+                if (apiForm.ShowDialog() != DialogResult.OK)
+                    return;
+            }
+
+            Application.Run(new AnaEkranForm());
         }
     }
 }
