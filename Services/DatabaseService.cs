@@ -40,7 +40,11 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             if (!string.IsNullOrWhiteSpace(dir))
                 Directory.CreateDirectory(dir);
 
-            _connectionString = $"Data Source={path}";
+            _connectionString = new SqliteConnectionStringBuilder
+            {
+                DataSource = path,
+                ForeignKeys = true
+            }.ToString();
         }
 
         public async Task InitializeAsync()
@@ -82,7 +86,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             await conn.OpenAsync();
             using var tx = conn.BeginTransaction();
 
-            var insertQ = conn.CreateCommand();
+            using var insertQ = conn.CreateCommand();
             insertQ.Transaction = tx;
             insertQ.CommandText = @"
                 INSERT INTO Questions (QuestionText, CreatedAt) VALUES ($q, $d);
@@ -93,14 +97,16 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
 
             foreach (AIResponse r in responses)
             {
-                var insertR = conn.CreateCommand();
+                using var insertR = conn.CreateCommand();
                 insertR.Transaction = tx;
                 insertR.CommandText = @"
                     INSERT INTO Responses (QuestionId, ModelName, ResponseText, Duration, Status)
                     VALUES ($qid, $m, $txt, $dur, $st);";
                 insertR.Parameters.AddWithValue("$qid", qId);
                 insertR.Parameters.AddWithValue("$m", r.ModelName ?? string.Empty);
-                insertR.Parameters.AddWithValue("$txt", r.ResponseText ?? string.Empty);
+                insertR.Parameters.AddWithValue("$txt", r.IsSuccess
+                    ? r.ResponseText ?? string.Empty
+                    : "Hata: " + (r.ErrorMessage ?? string.Empty));
                 insertR.Parameters.AddWithValue("$dur", r.ResponseTime);
                 insertR.Parameters.AddWithValue("$st", r.IsSuccess ? "OK" : "ERR");
                 await insertR.ExecuteNonQueryAsync();
@@ -115,7 +121,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             using var conn = new SqliteConnection(_connectionString);
             await conn.OpenAsync();
 
-            var cmd = conn.CreateCommand();
+            using var cmd = conn.CreateCommand();
             cmd.CommandText = @"
                 INSERT INTO Comparisons (QuestionId, Agreement, Disagreement, Summary)
                 VALUES ($qid, $a, $d, $s);";
@@ -132,7 +138,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             using var conn = new SqliteConnection(_connectionString);
             await conn.OpenAsync();
 
-            var cmd = conn.CreateCommand();
+            using var cmd = conn.CreateCommand();
             cmd.CommandText = @"
                 SELECT
                     q.QuestionId,
@@ -221,7 +227,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             using var conn = new SqliteConnection(_connectionString);
             await conn.OpenAsync();
 
-            var cmd = conn.CreateCommand();
+            using var cmd = conn.CreateCommand();
             cmd.CommandText = "DELETE FROM Questions WHERE QuestionId = $id;";
             cmd.Parameters.AddWithValue("$id", questionId);
             await cmd.ExecuteNonQueryAsync();

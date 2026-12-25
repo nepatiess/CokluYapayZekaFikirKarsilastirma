@@ -42,17 +42,19 @@
             // 
             // lblQuestion
             // 
-            lblQuestion.AutoSize = true;
-            lblQuestion.Location = new Point(55, 33);
+            lblQuestion.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblQuestion.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            lblQuestion.Location = new Point(68, 27);
             lblQuestion.Name = "lblQuestion";
-            lblQuestion.Size = new Size(55, 23);
+            lblQuestion.Size = new Size(67, 23);
             lblQuestion.TabIndex = 0;
             lblQuestion.Text = "label1";
             // 
             // lblMeta
             // 
-            lblMeta.AutoSize = true;
-            lblMeta.Location = new Point(185, 33);
+            lblMeta.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblMeta.ForeColor = Color.DimGray;
+            lblMeta.Location = new Point(94, 64);
             lblMeta.Name = "lblMeta";
             lblMeta.Size = new Size(55, 23);
             lblMeta.TabIndex = 1;
@@ -60,67 +62,75 @@
             // 
             // tabDetails
             // 
+            tabDetails.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tabDetails.Controls.Add(tabPage1);
             tabDetails.Controls.Add(tabPage2);
-            tabDetails.Location = new Point(25, 86);
+            tabDetails.Location = new Point(68, 106);
+            tabDetails.Multiline = true;
             tabDetails.Name = "tabDetails";
             tabDetails.SelectedIndex = 0;
-            tabDetails.Size = new Size(341, 205);
+            tabDetails.Size = new Size(968, 468);
             tabDetails.TabIndex = 2;
             // 
             // tabPage1
             // 
-            tabPage1.Location = new Point(4, 30);
+            tabPage1.Location = new Point(4, 26);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(333, 171);
+            tabPage1.Size = new Size(960, 438);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "tabPage1";
             tabPage1.UseVisualStyleBackColor = true;
             // 
             // tabPage2
             // 
-            tabPage2.Location = new Point(4, 30);
+            tabPage2.Location = new Point(4, 24);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(242, 91);
+            tabPage2.Size = new Size(960, 460);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "tabPage2";
             tabPage2.UseVisualStyleBackColor = true;
             // 
             // btnCopy
             // 
-            btnCopy.Location = new Point(135, 346);
+            btnCopy.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnCopy.BackColor = Color.MediumSeaGreen;
+            btnCopy.Location = new Point(419, 617);
             btnCopy.Name = "btnCopy";
-            btnCopy.Size = new Size(94, 29);
+            btnCopy.Size = new Size(237, 39);
             btnCopy.TabIndex = 3;
             btnCopy.Text = "Kopyala";
-            btnCopy.UseVisualStyleBackColor = true;
+            btnCopy.UseVisualStyleBackColor = false;
             // 
             // btnExport
             // 
-            btnExport.Location = new Point(255, 346);
+            btnExport.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnExport.BackColor = Color.DarkGray;
+            btnExport.Location = new Point(691, 617);
             btnExport.Name = "btnExport";
-            btnExport.Size = new Size(111, 29);
+            btnExport.Size = new Size(237, 39);
             btnExport.TabIndex = 4;
             btnExport.Text = "Dışa Aktar";
-            btnExport.UseVisualStyleBackColor = true;
+            btnExport.UseVisualStyleBackColor = false;
             // 
             // btnBack
             // 
-            btnBack.Location = new Point(12, 346);
+            btnBack.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnBack.BackColor = Color.RosyBrown;
+            btnBack.Location = new Point(143, 617);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(94, 29);
+            btnBack.Size = new Size(237, 39);
             btnBack.TabIndex = 5;
             btnBack.Text = "Geri";
-            btnBack.UseVisualStyleBackColor = true;
+            btnBack.UseVisualStyleBackColor = false;
             // 
             // SorguDetayForm
             // 
-            AutoScaleDimensions = new SizeF(9F, 21F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(495, 396);
+            ClientSize = new Size(1084, 711);
             Controls.Add(btnBack);
             Controls.Add(btnExport);
             Controls.Add(btnCopy);
@@ -129,12 +139,12 @@
             Controls.Add(lblQuestion);
             Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
             ForeColor = Color.Black;
+            MinimumSize = new Size(800, 550);
             Name = "SorguDetayForm";
-            StartPosition = FormStartPosition.CenterScreen;
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Sorgu Detayları";
             tabDetails.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
