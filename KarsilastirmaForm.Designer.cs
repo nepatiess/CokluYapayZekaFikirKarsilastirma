@@ -31,7 +31,6 @@
             rtbQuestion = new RichTextBox();
             rtbAgreement = new RichTextBox();
             rtbDisagreement = new RichTextBox();
-            rtbSummary = new RichTextBox();
             dgvStances = new DataGridView();
             prgAnalysis = new ProgressBar();
             btnRefresh = new Button();
@@ -41,82 +40,82 @@
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
+            rtbSummary = new RichTextBox();
             label4 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvStances).BeginInit();
             SuspendLayout();
             // 
             // rtbQuestion
             // 
-            rtbQuestion.Location = new Point(12, 35);
+            rtbQuestion.Location = new Point(10, 29);
+            rtbQuestion.Margin = new Padding(3, 2, 3, 2);
             rtbQuestion.Name = "rtbQuestion";
-            rtbQuestion.Size = new Size(806, 53);
+            rtbQuestion.Size = new Size(1312, 54);
             rtbQuestion.TabIndex = 0;
             rtbQuestion.Text = "";
             // 
             // rtbAgreement
             // 
-            rtbAgreement.Location = new Point(12, 123);
+            rtbAgreement.Location = new Point(10, 131);
+            rtbAgreement.Margin = new Padding(3, 2, 3, 2);
             rtbAgreement.Name = "rtbAgreement";
-            rtbAgreement.Size = new Size(262, 120);
+            rtbAgreement.Size = new Size(440, 505);
             rtbAgreement.TabIndex = 1;
             rtbAgreement.Text = "";
-           
             // 
             // rtbDisagreement
             // 
-            rtbDisagreement.Location = new Point(280, 123);
+            rtbDisagreement.Location = new Point(456, 131);
+            rtbDisagreement.Margin = new Padding(3, 2, 3, 2);
             rtbDisagreement.Name = "rtbDisagreement";
-            rtbDisagreement.Size = new Size(270, 120);
+            rtbDisagreement.Size = new Size(430, 505);
             rtbDisagreement.TabIndex = 2;
             rtbDisagreement.Text = "";
-            // 
-            // rtbSummary
-            // 
-            rtbSummary.Location = new Point(556, 123);
-            rtbSummary.Name = "rtbSummary";
-            rtbSummary.Size = new Size(262, 120);
-            rtbSummary.TabIndex = 3;
-            rtbSummary.Text = "";
             // 
             // dgvStances
             // 
             dgvStances.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvStances.Location = new Point(12, 260);
+            dgvStances.Location = new Point(38, 660);
+            dgvStances.Margin = new Padding(3, 2, 3, 2);
             dgvStances.Name = "dgvStances";
             dgvStances.RowHeadersWidth = 51;
-            dgvStances.Size = new Size(538, 138);
+            dgvStances.Size = new Size(1263, 141);
             dgvStances.TabIndex = 4;
             // 
             // prgAnalysis
             // 
-            prgAnalysis.Location = new Point(149, 432);
+            prgAnalysis.Location = new Point(158, 829);
+            prgAnalysis.Margin = new Padding(3, 2, 3, 2);
             prgAnalysis.Name = "prgAnalysis";
-            prgAnalysis.Size = new Size(125, 29);
+            prgAnalysis.Size = new Size(109, 25);
             prgAnalysis.TabIndex = 5;
             // 
             // btnRefresh
             // 
-            btnRefresh.Location = new Point(615, 432);
+            btnRefresh.Location = new Point(1123, 829);
+            btnRefresh.Margin = new Padding(3, 2, 3, 2);
             btnRefresh.Name = "btnRefresh";
-            btnRefresh.Size = new Size(94, 29);
+            btnRefresh.Size = new Size(82, 25);
             btnRefresh.TabIndex = 6;
             btnRefresh.Text = "Yenile";
             btnRefresh.UseVisualStyleBackColor = true;
             // 
             // btnExport
             // 
-            btnExport.Location = new Point(724, 432);
+            btnExport.Location = new Point(1219, 829);
+            btnExport.Margin = new Padding(3, 2, 3, 2);
             btnExport.Name = "btnExport";
-            btnExport.Size = new Size(94, 29);
+            btnExport.Size = new Size(82, 25);
             btnExport.TabIndex = 7;
             btnExport.Text = "Dışa Aktar";
             btnExport.UseVisualStyleBackColor = true;
             // 
             // btnBack
             // 
-            btnBack.Location = new Point(12, 432);
+            btnBack.Location = new Point(38, 829);
+            btnBack.Margin = new Padding(3, 2, 3, 2);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(94, 29);
+            btnBack.Size = new Size(82, 25);
             btnBack.TabIndex = 8;
             btnBack.Text = "Geri";
             btnBack.UseVisualStyleBackColor = true;
@@ -124,44 +123,54 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(12, 12);
+            label1.Location = new Point(10, 10);
             label1.Name = "label1";
-            label1.Size = new Size(42, 20);
+            label1.Size = new Size(38, 17);
             label1.TabIndex = 9;
             label1.Text = "Soru:";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(12, 100);
+            label2.Location = new Point(10, 112);
             label2.Name = "label2";
-            label2.Size = new Size(48, 20);
+            label2.Size = new Size(42, 17);
             label2.TabIndex = 10;
             label2.Text = "Uzlaşı";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(280, 100);
+            label3.Location = new Point(456, 112);
             label3.Name = "label3";
-            label3.Size = new Size(51, 20);
+            label3.Size = new Size(44, 17);
             label3.TabIndex = 11;
             label3.Text = "Çelişki";
+            // 
+            // rtbSummary
+            // 
+            rtbSummary.Location = new Point(892, 131);
+            rtbSummary.Margin = new Padding(3, 2, 3, 2);
+            rtbSummary.Name = "rtbSummary";
+            rtbSummary.Size = new Size(430, 505);
+            rtbSummary.TabIndex = 3;
+            rtbSummary.Text = "";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(556, 100);
+            label4.Location = new Point(892, 112);
             label4.Name = "label4";
-            label4.Size = new Size(40, 20);
+            label4.Size = new Size(35, 17);
             label4.TabIndex = 12;
             label4.Text = "Özet";
             // 
-            // Form2
+            // KarsilastirmaForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(830, 473);
+            BackColor = Color.WhiteSmoke;
+            ClientSize = new Size(1334, 919);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
@@ -175,8 +184,12 @@
             Controls.Add(rtbDisagreement);
             Controls.Add(rtbAgreement);
             Controls.Add(rtbQuestion);
-            Name = "Form2";
-            Text = "Form2";
+            Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
+            Margin = new Padding(3, 2, 3, 2);
+            MinimumSize = new Size(1000, 731);
+            Name = "KarsilastirmaForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Cevapların Karşılaştırılması";
             ((System.ComponentModel.ISupportInitialize)dgvStances).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -187,7 +200,6 @@
         private RichTextBox rtbQuestion;
         private RichTextBox rtbAgreement;
         private RichTextBox rtbDisagreement;
-        private RichTextBox rtbSummary;
         private DataGridView dgvStances;
         private ProgressBar prgAnalysis;
         private Button btnRefresh;
@@ -197,6 +209,7 @@
         private Label label1;
         private Label label2;
         private Label label3;
+        private RichTextBox rtbSummary;
         private Label label4;
     }
 }
