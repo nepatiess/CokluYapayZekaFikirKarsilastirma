@@ -27,8 +27,8 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
             if (string.IsNullOrWhiteSpace(apiKey))
                 return (false, "Anahtar eksik");
 
-            // Cloudflare Account ID kontrolü
-            if (provider == 5 &&
+            // Cloudflare Account ID kontrolü (index 3)
+            if (provider == 3 &&
                 (accountId.Length != 32 ||
                  !accountId.All(Uri.IsHexDigit)))
             {
@@ -42,30 +42,24 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
                     // Gemini
                     0 => "https://generativelanguage.googleapis.com/v1beta/models",
 
-                    // OpenAI
-                    1 => "https://api.openai.com/v1/models",
-
-                    // Claude
-                    2 => "https://api.anthropic.com/v1/models",
-
                     // Groq
-                    3 => "https://api.groq.com/openai/v1/models",
+                    1 => "https://api.groq.com/openai/v1/models",
 
                     // OpenRouter
-                    4 => "https://openrouter.ai/api/v1/key",
+                    2 => "https://openrouter.ai/api/v1/key",
 
-                    // Cloudflare
-                    5 => $"https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/models/search",
+                    // Cloudflare Workers AI
+                    3 => $"https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/models/search",
 
                     // Cohere
-                    6 => "https://api.cohere.com/v1/check-api-key",
+                    4 => "https://api.cohere.com/v1/check-api-key",
 
                     _ => throw new ArgumentException(
                         "Geçersiz sağlayıcı")
                 };
 
                 // Cohere POST, diğerleri GET kullanıyor.
-                HttpMethod method = provider == 6
+                HttpMethod method = provider == 4
                     ? HttpMethod.Post
                     : HttpMethod.Get;
 
@@ -76,14 +70,6 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
                 {
                     request.Headers.Add(
                         "x-goog-api-key", apiKey);
-                }
-                else if (provider == 2)
-                {
-                    request.Headers.Add(
-                        "x-api-key", apiKey);
-
-                    request.Headers.Add(
-                        "anthropic-version", "2023-06-01");
                 }
                 else
                 {
@@ -98,7 +84,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
                 if (response.IsSuccessStatusCode)
                 {
                     // Cloudflare ve Cohere cevaplarını doğrula.
-                    if (provider == 5 || provider == 6)
+                    if (provider == 3 || provider == 4)
                     {
                         string json =
                             await response.Content
@@ -108,7 +94,7 @@ namespace CokluYapayZekaFikirKarsilastirma.Services
                             JsonDocument.Parse(json);
 
                         string propertyName =
-                            provider == 5 ? "success" : "valid";
+                            provider == 3 ? "success" : "valid";
 
                         bool valid = document.RootElement
                             .TryGetProperty(
