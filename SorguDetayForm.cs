@@ -43,7 +43,16 @@ namespace CokluYapayZekaFikirKarsilastirma
             foreach (var (model, text, status) in detail.Responses)
             {
                 var page = new TabPage($"{model} ({status})");
-                var rtb = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, Text = text };
+                var rtb = new RichTextBox
+                {
+                    Dock = DockStyle.Fill,
+                    ReadOnly = true,
+                    Text = text,
+                    BackColor = Color.White,
+                    ForeColor = Color.Black,
+                    Font = new Font("Segoe UI", 11F),
+                    BorderStyle = BorderStyle.None
+                };
                 page.Controls.Add(rtb);
                 tabDetails.TabPages.Add(page);
             }
