@@ -62,168 +62,217 @@
             // 
             // label1
             // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
-            label1.Location = new Point(390, 24);
+            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            label1.Location = new Point(38, 25);
             label1.Name = "label1";
-            label1.Size = new Size(301, 37);
+            label1.Size = new Size(900, 45);
             label1.TabIndex = 0;
             label1.Text = "API Anahtarı Yönetimi";
+            label1.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label2
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(335, 70);
+            label2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label2.Location = new Point(38, 75);
             label2.Name = "label2";
-            label2.Size = new Size(409, 17);
+            label2.Size = new Size(900, 30);
             label2.TabIndex = 1;
             label2.Text = "Kullanmak istediğiniz yapay zeka servislerinin API anahtarlarını giriniz.";
+            label2.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label3
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(101, 122);
+            label3.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
+            label3.Location = new Point(107, 122);
             label3.Name = "label3";
-            label3.Size = new Size(95, 17);
+            label3.Size = new Size(185, 35);
             label3.TabIndex = 2;
             label3.Text = "Google Gemini";
+            label3.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label4
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(177, 181);
+            label4.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
+            label4.Location = new Point(176, 179);
             label4.Name = "label4";
-            label4.Size = new Size(38, 17);
+            label4.Size = new Size(185, 35);
             label4.TabIndex = 3;
             label4.Text = "Groq";
+            label4.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label5
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(122, 248);
+            label5.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
+            label5.Location = new Point(122, 240);
             label5.Name = "label5";
-            label5.Size = new Size(79, 17);
+            label5.Size = new Size(185, 35);
             label5.TabIndex = 4;
             label5.Text = "OpenRouter";
+            label5.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label6
             // 
-            label6.AutoSize = true;
-            label6.Location = new Point(50, 303);
+            label6.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
+            label6.Location = new Point(51, 295);
             label6.Name = "label6";
-            label6.Size = new Size(135, 17);
+            label6.Size = new Size(185, 35);
             label6.TabIndex = 5;
             label6.Text = "Cloudflare Workers AI";
+            label6.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label7
             // 
-            label7.AutoSize = true;
-            label7.Location = new Point(160, 360);
+            label7.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
+            label7.Location = new Point(161, 352);
             label7.Name = "label7";
-            label7.Size = new Size(50, 17);
+            label7.Size = new Size(185, 35);
             label7.TabIndex = 6;
             label7.Text = "Cohere";
+            label7.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // textBox1
             // 
+            textBox1.BackColor = Color.White;
+            textBox1.BorderStyle = BorderStyle.FixedSingle;
+            textBox1.Font = new Font("Segoe UI", 11.25F);
+            textBox1.ForeColor = Color.Black;
             textBox1.Location = new Point(242, 122);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(362, 25);
+            textBox1.Size = new Size(350, 27);
             textBox1.TabIndex = 7;
             textBox1.UseSystemPasswordChar = true;
             // 
             // textBox4
             // 
+            textBox4.BackColor = Color.White;
+            textBox4.BorderStyle = BorderStyle.FixedSingle;
+            textBox4.Font = new Font("Segoe UI", 11.25F);
+            textBox4.ForeColor = Color.Black;
             textBox4.Location = new Point(242, 184);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(362, 25);
+            textBox4.Size = new Size(350, 27);
             textBox4.TabIndex = 10;
             textBox4.UseSystemPasswordChar = true;
             // 
             // textBox5
             // 
+            textBox5.BackColor = Color.White;
+            textBox5.BorderStyle = BorderStyle.FixedSingle;
+            textBox5.Font = new Font("Segoe UI", 11.25F);
+            textBox5.ForeColor = Color.Black;
             textBox5.Location = new Point(242, 245);
             textBox5.Name = "textBox5";
-            textBox5.Size = new Size(362, 25);
+            textBox5.Size = new Size(350, 27);
             textBox5.TabIndex = 11;
             textBox5.UseSystemPasswordChar = true;
             // 
             // linkLabel1
             // 
+            linkLabel1.ActiveLinkColor = Color.Black;
             linkLabel1.AutoSize = true;
+            linkLabel1.LinkColor = Color.SteelBlue;
             linkLabel1.Location = new Point(622, 125);
             linkLabel1.Name = "linkLabel1";
             linkLabel1.Size = new Size(69, 17);
             linkLabel1.TabIndex = 12;
             linkLabel1.TabStop = true;
             linkLabel1.Text = "API Key Al.";
+            linkLabel1.VisitedLinkColor = Color.IndianRed;
             // 
             // linkLabel2
             // 
+            linkLabel2.ActiveLinkColor = Color.Black;
             linkLabel2.AutoSize = true;
+            linkLabel2.LinkColor = Color.SteelBlue;
             linkLabel2.Location = new Point(622, 184);
             linkLabel2.Name = "linkLabel2";
             linkLabel2.Size = new Size(69, 17);
             linkLabel2.TabIndex = 13;
             linkLabel2.TabStop = true;
             linkLabel2.Text = "API Key Al.";
+            linkLabel2.VisitedLinkColor = Color.IndianRed;
             // 
             // linkLabel3
             // 
+            linkLabel3.ActiveLinkColor = Color.Black;
             linkLabel3.AutoSize = true;
+            linkLabel3.LinkColor = Color.SteelBlue;
             linkLabel3.Location = new Point(622, 243);
             linkLabel3.Name = "linkLabel3";
             linkLabel3.Size = new Size(69, 17);
             linkLabel3.TabIndex = 14;
             linkLabel3.TabStop = true;
             linkLabel3.Text = "API Key Al.";
+            linkLabel3.VisitedLinkColor = Color.IndianRed;
             // 
             // linkLabel4
             // 
+            linkLabel4.ActiveLinkColor = Color.Black;
             linkLabel4.AutoSize = true;
+            linkLabel4.LinkColor = Color.SteelBlue;
             linkLabel4.Location = new Point(622, 303);
             linkLabel4.Name = "linkLabel4";
             linkLabel4.Size = new Size(69, 17);
             linkLabel4.TabIndex = 15;
             linkLabel4.TabStop = true;
             linkLabel4.Text = "API Key Al.";
+            linkLabel4.VisitedLinkColor = Color.IndianRed;
             // 
             // linkLabel5
             // 
+            linkLabel5.ActiveLinkColor = Color.Black;
             linkLabel5.AutoSize = true;
+            linkLabel5.LinkColor = Color.SteelBlue;
             linkLabel5.Location = new Point(622, 360);
             linkLabel5.Name = "linkLabel5";
             linkLabel5.Size = new Size(69, 17);
             linkLabel5.TabIndex = 16;
             linkLabel5.TabStop = true;
             linkLabel5.Text = "API Key Al.";
+            linkLabel5.VisitedLinkColor = Color.IndianRed;
             // 
             // button1
             // 
-            button1.Location = new Point(720, 121);
+            button1.BackColor = Color.SteelBlue;
+            button1.Cursor = Cursors.Hand;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            button1.Location = new Point(720, 117);
             button1.Name = "button1";
-            button1.Size = new Size(75, 26);
+            button1.Size = new Size(95, 35);
             button1.TabIndex = 17;
             button1.Text = "Test Et";
-            button1.UseVisualStyleBackColor = true;
+            button1.UseVisualStyleBackColor = false;
             // 
             // button4
             // 
-            button4.Location = new Point(720, 181);
+            button4.BackColor = Color.SteelBlue;
+            button4.Cursor = Cursors.Hand;
+            button4.FlatAppearance.BorderSize = 0;
+            button4.FlatStyle = FlatStyle.Flat;
+            button4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            button4.Location = new Point(720, 175);
             button4.Name = "button4";
-            button4.Size = new Size(75, 28);
+            button4.Size = new Size(95, 35);
             button4.TabIndex = 20;
             button4.Text = "Test Et";
-            button4.UseVisualStyleBackColor = true;
+            button4.UseVisualStyleBackColor = false;
             // 
             // button5
             // 
-            button5.Location = new Point(720, 243);
+            button5.BackColor = Color.SteelBlue;
+            button5.Cursor = Cursors.Hand;
+            button5.FlatAppearance.BorderSize = 0;
+            button5.FlatStyle = FlatStyle.Flat;
+            button5.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            button5.Location = new Point(720, 230);
             button5.Name = "button5";
-            button5.Size = new Size(75, 27);
+            button5.Size = new Size(95, 35);
             button5.TabIndex = 21;
             button5.Text = "Test Et";
-            button5.UseVisualStyleBackColor = true;
+            button5.UseVisualStyleBackColor = false;
             // 
             // checkBox1
             // 
@@ -237,22 +286,30 @@
             // 
             // button6
             // 
+            button6.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             button6.BackColor = Color.SeaGreen;
-            button6.Location = new Point(511, 507);
+            button6.FlatStyle = FlatStyle.Flat;
+            button6.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            button6.Location = new Point(491, 507);
             button6.Name = "button6";
-            button6.Size = new Size(405, 37);
+            button6.Size = new Size(200, 42);
             button6.TabIndex = 23;
             button6.Text = "Kaydet ve Devam Et";
             button6.UseVisualStyleBackColor = false;
             // 
             // button7
             // 
-            button7.Location = new Point(92, 507);
+            button7.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            button7.BackColor = Color.DimGray;
+            button7.FlatStyle = FlatStyle.Flat;
+            button7.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            button7.ForeColor = Color.White;
+            button7.Location = new Point(206, 507);
             button7.Name = "button7";
-            button7.Size = new Size(405, 37);
+            button7.Size = new Size(200, 42);
             button7.TabIndex = 24;
             button7.Text = "Kapat";
-            button7.UseVisualStyleBackColor = true;
+            button7.UseVisualStyleBackColor = false;
             // 
             // label8
             // 
@@ -306,35 +363,53 @@
             // 
             // button8
             // 
-            button8.Location = new Point(720, 303);
+            button8.BackColor = Color.SteelBlue;
+            button8.Cursor = Cursors.Hand;
+            button8.FlatAppearance.BorderSize = 0;
+            button8.FlatStyle = FlatStyle.Flat;
+            button8.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            button8.Location = new Point(720, 285);
             button8.Name = "button8";
-            button8.Size = new Size(75, 30);
+            button8.Size = new Size(95, 35);
             button8.TabIndex = 37;
             button8.Text = "Test Et";
-            button8.UseVisualStyleBackColor = true;
+            button8.UseVisualStyleBackColor = false;
             // 
             // button9
             // 
-            button9.Location = new Point(720, 360);
+            button9.BackColor = Color.SteelBlue;
+            button9.Cursor = Cursors.Hand;
+            button9.FlatAppearance.BorderSize = 0;
+            button9.FlatStyle = FlatStyle.Flat;
+            button9.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            button9.Location = new Point(720, 342);
             button9.Name = "button9";
-            button9.Size = new Size(75, 30);
+            button9.Size = new Size(95, 35);
             button9.TabIndex = 36;
             button9.Text = "Test Et";
-            button9.UseVisualStyleBackColor = true;
+            button9.UseVisualStyleBackColor = false;
             // 
             // textBox6
             // 
+            textBox6.BackColor = Color.White;
+            textBox6.BorderStyle = BorderStyle.FixedSingle;
+            textBox6.Font = new Font("Segoe UI", 11.25F);
+            textBox6.ForeColor = Color.Black;
             textBox6.Location = new Point(242, 300);
             textBox6.Name = "textBox6";
-            textBox6.Size = new Size(362, 25);
+            textBox6.Size = new Size(350, 27);
             textBox6.TabIndex = 33;
             textBox6.UseSystemPasswordChar = true;
             // 
             // textBox7
             // 
+            textBox7.BackColor = Color.White;
+            textBox7.BorderStyle = BorderStyle.FixedSingle;
+            textBox7.Font = new Font("Segoe UI", 11.25F);
+            textBox7.ForeColor = Color.Black;
             textBox7.Location = new Point(242, 357);
             textBox7.Name = "textBox7";
-            textBox7.Size = new Size(362, 25);
+            textBox7.Size = new Size(350, 27);
             textBox7.TabIndex = 32;
             textBox7.UseSystemPasswordChar = true;
             // 
@@ -342,8 +417,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.WhiteSmoke;
-            ClientSize = new Size(984, 571);
+            BackColor = SystemColors.Control;
+            ClientSize = new Size(984, 611);
             Controls.Add(button8);
             Controls.Add(button9);
             Controls.Add(textBox6);
@@ -376,8 +451,9 @@
             Controls.Add(label1);
             Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 162);
             ForeColor = Color.Black;
+            MinimumSize = new Size(900, 600);
             Name = "ApiAyarlariForm";
-            StartPosition = FormStartPosition.CenterScreen;
+            StartPosition = FormStartPosition.CenterParent;
             Text = "API Ayarları";
             Load += ApiAyarlariForm_Load;
             ResumeLayout(false);
