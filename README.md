@@ -17,18 +17,17 @@ Farklı büyük dil modellerinin cevaplarını tek bir ekranda incelemeyi, ortak
 - Karşılaştırma sonuçlarını ve sorgu detaylarını TXT biçiminde dışa aktarma
 - Uygulama içi yardım ve kullanım kılavuzu
 
-## Desteklenen modeller ve API sağlayıcıları
+## Desteklenen API servisleri
 
-| Model | API sağlayıcısı |
+| API sağlayıcısı | API anahtarı / yönetim sayfası |
 | --- | --- |
-| Gemini | [Google AI Studio](https://aistudio.google.com/apikey) |
-| GPT / GPT-OSS | [OpenAI](https://platform.openai.com/api-keys), [Groq](https://console.groq.com/keys), [OpenRouter](https://openrouter.ai/keys) |
-| Claude | [Anthropic](https://console.anthropic.com/) |
-| Llama | [Cloudflare Workers AI](https://dash.cloudflare.com/), [OpenRouter](https://openrouter.ai/keys) |
-| Qwen | [Groq](https://console.groq.com/keys), [OpenRouter](https://openrouter.ai/keys) |
-| Command | [Cohere](https://dashboard.cohere.com/) |
+| Google Gemini | [Google AI Studio](https://aistudio.google.com/apikey) |
+| Groq | [Groq Console](https://console.groq.com/keys) |
+| OpenRouter | [OpenRouter](https://openrouter.ai/keys) |
+| Cloudflare Workers AI | [Cloudflare Dashboard](https://dash.cloudflare.com/) |
+| Cohere | [Cohere Dashboard](https://dashboard.cohere.com/) |
 
-Uygulama altı model seçeneği sunar. Modellerin kullanılabilirliği, API anahtarına, sağlayıcının güncel model erişimine ve hesap planına bağlıdır. Bazı sağlayıcılar sınırlı ücretsiz kullanım sunarken bazı işlemler ücretli olabilir.
+Ana ekran beş servis seçeneği sunar. Her servis için geçerli API anahtarı ve ilgili modele erişim gerekir. Bütün anahtarların girilmesi zorunlu değildir. Karşılaştırma için en az iki başarılı model cevabı alınmalıdır. Ücretsiz haklar, ücretler ve kotalar sağlayıcıya ve hesap planına bağlıdır.
 
 ## Kullanılan teknolojiler
 
@@ -40,38 +39,80 @@ Uygulama altı model seçeneği sunar. Modellerin kullanılabilirliği, API anah
 - Asenkron programlama (async/await)
 - Git ve GitHub
 
-## Kurulum
+## Kurulum ve başka bir bilgisayarda çalıştırma
 
-### Gereksinimler
+Uygulama Windows masaüstü sistemleri için geliştirilmiştir. Soru gönderme ve karşılaştırma için internet bağlantısı ve kullanıcının kendi API anahtarları gerekir.
 
-- Windows işletim sistemi
-- Visual Studio (.NET masaüstü geliştirme iş yükü)
-- Projenin .csproj dosyasında belirtilen hedef .NET sürümüne uygun SDK
-- İnternet bağlantısı
-- Kullanılacak servislere ait API anahtarları
+### Yöntem 1 — Yayımlanmış uygulama ile çalıştırma (önerilen)
 
-### Projeyi çalıştırma
+Bu yöntem, teslim paketinde Windows x64 için self-contained olarak yayımlanmış uygulama bulunuyorsa kullanılabilir.
 
-1. Depoyu klonlayın:
+1. Teslim paketindeki uygulama ZIP dosyasını bilgisayarınıza indirin.
+2. ZIP dosyasını tamamen bir klasöre çıkartın. Uygulamayı ZIP içinden doğrudan açmayın.
+3. Çıkartılan klasördeki `CokluYapayZekaFikirKarsilastirma.exe` dosyasını çift tıklayarak başlatın.
+4. Uygulamanın yanındaki DLL ve diğer dosyaları silmeyin veya birbirinden ayırmayın.
+5. **API Ayarları** ekranından kullanacağınız servisleri tanımlayın.
+
+Self-contained pakette gerekli .NET çalışma zamanı bulunur; uyumlu 64 bit Windows sisteminde Visual Studio veya ayrı bir .NET SDK kurulumu gerekmez. İlk açılışta kişisel API anahtarlarınızı girmeniz gerekir. Uygulama yerel verilerini kendisi oluşturur; ayrıca SQLite sunucusu kurulmaz.
+
+### Yöntem 2 — Kaynak koddan çalıştırma
+
+**Gereksinimler**
+
+- Uyumlu Windows işletim sistemi.
+- [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/) ve **.NET masaüstü geliştirme** iş yükü.
+- Projeye ait `.csproj` dosyasındaki `TargetFramework` değerine uygun [.NET SDK](https://dotnet.microsoft.com/download). Gerekirse Visual Studio Installer üzerinden yükleyin.
+- NuGet paketlerini indirmek ve API servislerini kullanmak için internet erişimi.
+- Kullanılacak servislere ait API anahtarları.
+
+**Adımlar**
+
+1. GitHub deposunu açın ve **Code → Download ZIP** üzerinden kaynak kodu indirin, ardından ZIP dosyasını çıkartın. Git kuruluysa alternatif olarak şu komutu kullanın:
 
    ```bash
    git clone https://github.com/nepatiess/CokluYapayZekaFikirKarsilastirma.git
    ```
 
-2. İndirilen klasördeki Visual Studio çözüm dosyasını (.sln veya .slnx) açın.
-3. NuGet paketlerinin geri yüklenmesini bekleyin. Gerekirse **Restore NuGet Packages** işlemini uygulayın.
-4. **F5** tuşuyla uygulamayı çalıştırın.
+2. Proje klasöründeki `.sln` veya `.slnx` çözüm dosyasını Visual Studio ile açın.
+3. **Çözüm Gezgini** üzerinden NuGet paketlerinin geri yüklenmesini bekleyin. Gerekirse çözüme sağ tıklayıp **Restore NuGet Packages / NuGet Paketlerini Geri Yükle** seçeneğini kullanın.
+4. Windows Forms projesini başlangıç projesi olarak seçin.
+5. **Derle → Çözümü Derle** seçeneğini kullanın.
+6. **F5** veya **Ctrl+F5** ile uygulamayı başlatın.
+7. API Ayarları ekranından anahtarlarınızı girin ve aşağıdaki kullanım adımlarını uygulayın.
 
-### API ayarları
+### Windows x64 çalıştırılabilir paketini oluşturma
 
-1. Yukarıdaki sağlayıcı bağlantılarından kullanmak istediğiniz servisin hesabına giriş yapın.
-2. API anahtarı oluşturun ve güvenli bir yerde saklayın.
-3. Uygulamadaki **API Ayarları** ekranını açın.
-4. Anahtarı ilgili sağlayıcının alanına girin. Cloudflare için ayrıca Account ID bilgisi gereklidir.
-5. **Test Et** butonuyla bağlantıyı kontrol edin.
-6. **Kaydet ve Devam Et** butonuna basın.
+Kaynak kodu yayımlamak için Windows üzerinde uygun .NET SDK yüklüyken, uygulamanın `.csproj` dosyasının bulunduğu dizinde aşağıdaki komutu çalıştırın:
 
-Bağlantı testinin başarılı olması, her modelin kullanım kotasının veya model erişiminin yeterli olduğu anlamına gelmez.
+```powershell
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:PublishTrimmed=false -o ./publish
+```
+
+Oluşan `publish` klasörünün içindeki EXE ve tüm yardımcı dosyaları birlikte paketleyin. API anahtarlarını, yerel ayar dosyalarını veya kişisel sorgu geçmişini dağıtım paketine eklemeyin. Paketi başka bir Windows bilgisayarda veya temiz bir Windows kullanıcı hesabında test edin.
+
+### API anahtarı edinme ve tanımlama
+
+1. Yukarıdaki tablodaki sağlayıcı bağlantısını açın.
+2. Kendi hesabınızla giriş yapın veya yeni hesap oluşturun.
+3. Sağlayıcının API anahtarı yönetim bölümünden yeni bir anahtar oluşturun. Gerekirse kullanım kotası, model erişimi ve faturalandırma koşullarını kontrol edin.
+4. Uygulamada **API Ayarları** menüsünü açın.
+5. Anahtarı ilgili sağlayıcının giriş alanına yapıştırın. Cloudflare Workers AI için Account ID bilgisi de gereklidir; bu servisin uygulamada beklenen giriş biçimine uygun olarak tanımlanması gerekir.
+6. **Test Et** butonuna basın. Başarılı bağlantı durumunu kontrol edin.
+7. Kullanmak istediğiniz diğer servisleri de tanımlayın. Karşılaştırma yapabilmek için en az iki servisten başarılı cevap almanız gerekir.
+8. **Kaydet ve Devam Et** butonuna basın.
+
+Bağlantı testinin başarılı olması, her modelin kullanım kotasının veya model erişiminin yeterli olduğu anlamına gelmez. Anahtarları paylaşmayın; teslim paketinde hazır kişisel API anahtarı bulunmaz.
+
+### Sık karşılaşılan sorunlar
+
+| Sorun | Çözüm |
+| --- | --- |
+| Program açılmıyor | ZIP dosyasını tamamen çıkartın, işletim sistemi ve işlemci mimarisini kontrol edin. Kaynak koddan çalıştırıyorsanız uygun SDK'yı yükleyin. |
+| NuGet paketleri eksik | İnternet bağlantısını kontrol edin ve paketleri geri yükleyin. |
+| HTTP 401 / 403 | API anahtarını, hesabın erişim izinlerini ve sağlayıcı ayarlarını kontrol edin. |
+| HTTP 404 | Modelin ve API adresinin erişilebilirliğini kontrol edin. |
+| HTTP 429 | Kullanım kotasını ve istek sınırlarını kontrol edin. |
+| Karşılaştırma butonu aktif değil | En az iki modelin başarılı cevap verdiğinden emin olun. |
 
 ## Kullanım
 
